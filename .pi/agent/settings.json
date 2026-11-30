@@ -1,19 +1,21 @@
 {
-  "lastChangelogVersion": "0.75.4",
+  "lastChangelogVersion": "1.7.0",
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-5.5",
   "defaultThinkingLevel": "medium",
-  "packages": [
-    "npm:@juicesharp/rpiv-warp",
-    "npm:@juicesharp/rpiv-pi",
-    "npm:@tintinweb/pi-subagents",
-    "npm:@juicesharp/rpiv-ask-user-question",
-    "npm:@juicesharp/rpiv-todo",
-    "npm:@juicesharp/rpiv-advisor",
-    "npm:@juicesharp/rpiv-i18n",
-    "npm:@juicesharp/rpiv-web-tools",
-    "npm:@juicesharp/rpiv-args",
-    "npm:@ff-labs/pi-fff",
-    "npm:pi-vim"
-  ]
+  "packages": [],
+  "treeFilterMode": "default",
+  "collapseChangelog": true,
+  "markdown": {
+    "mermaid": "streaming"
+  },
+  "httpIdleTimeoutMs": 300000,
+  "terminal": {
+    "showTerminalProgress": true
+  },
+  "showHardwareCursor": true,
+  "defaultTools": [
+    "+codemode"
+  ],
+  "hideThinkingBlock": true
 }

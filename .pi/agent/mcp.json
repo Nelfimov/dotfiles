@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "rees46-tasks": {
+      "url": "https://tasks.r46.dev/mcp"
+    },
+    "safari": {
+      "command": "/usr/bin/safaridriver",
+      "args": ["--mcp"]
+    },
+    "chrome": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--browserUrl=http://127.0.0.1:9222",
+        "--categoryExperimentalWebmcp"
+      ]
+    }
+  }
+}
