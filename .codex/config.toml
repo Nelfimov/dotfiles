@@ -210,6 +210,12 @@ approval_mode = "approve"
 [mcp_servers.chrome.tools.get_network_request]
 approval_mode = "approve"
 
+[mcp_servers.chrome.tools.fill]
+approval_mode = "approve"
+
+[mcp_servers.chrome.tools.click]
+approval_mode = "approve"
+
 [mcp_servers.jointjs]
 url = "https://mcp.jointjs.com/mcp"
 
