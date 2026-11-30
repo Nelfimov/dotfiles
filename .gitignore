@@ -56,6 +56,7 @@ luac.out
 !.codex/AGENTS.md
 
 .pi/agents
+.pi/agent/npm
 .pi/agent/mcp-auth.json
 .pi/agent/models-store.json
 

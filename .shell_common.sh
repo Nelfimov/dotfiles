@@ -36,6 +36,9 @@ alias kg='kubectl get'
 alias kge='kubectl get events --sort-by=".lastTimestamp"'
 alias kl='kubectl logs --timestamps=true'
 
+alias vdsina='ssh -NT -o ExitOnForwardFailure=yes -L 127.0.0.1:8888:127.0.0.1:8888 vdsina'
+alias 'pi-proxy'='HTTPS_PROXY=http://127.0.0.1:8888 pi'
+
 gost() {
   "/Applications/Chromium-Gost.app/Contents/MacOS/Chromium-Gost" \
     --remote-debugging-address=127.0.0.1 \

@@ -3,19 +3,22 @@
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-5.5",
   "defaultThinkingLevel": "medium",
-  "packages": [],
+  "packages": ["npm:pi-btw"],
   "treeFilterMode": "default",
   "collapseChangelog": true,
   "markdown": {
     "mermaid": "streaming"
   },
   "httpIdleTimeoutMs": 300000,
+  "retry": {
+    "provider": {
+      "maxRetries": 3
+    }
+  },
   "terminal": {
     "showTerminalProgress": true
   },
   "showHardwareCursor": true,
-  "defaultTools": [
-    "+codemode"
-  ],
+  "defaultTools": ["+codemode"],
   "hideThinkingBlock": true
 }
