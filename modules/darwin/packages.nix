@@ -1,6 +1,7 @@
 { pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
+    (pkgs.callPackage ../../packages/chromium-gost { })
     lazygit
     ripgrep
     stow

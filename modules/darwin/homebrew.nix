@@ -26,7 +26,6 @@
       "telegram"
       "amneziavpn"
       "transmission"
-      "chromium-gost"
       "vlc"
       "zoho-cliq"
       "adguard-vpn"

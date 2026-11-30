@@ -7,6 +7,7 @@ apply:
 	sudo darwin-rebuild switch --flake .#mac
 
 update:
+	node scripts/update-chromium-gost.mjs
 	nix flake update
 	sudo darwin-rebuild switch --flake .#mac
 
