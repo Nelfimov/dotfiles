@@ -1,7 +1,13 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  inputs,
+  hostPlatform,
+  ...
+}:
 {
   environment.systemPackages = with pkgs; [
     (pkgs.callPackage ../../packages/chromium-gost { })
+    inputs.pi.packages.${hostPlatform}.default
     lazygit
     ripgrep
     stow
