@@ -57,6 +57,8 @@ luac.out
 
 .pi/agents
 
+.agents/skills
+
 .config/composer
 .config/zed/prompts
 .config/zed/conversations

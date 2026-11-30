@@ -5,11 +5,13 @@ first-time:
 apply:
 	sudo nvim --headless "+Lazy! restore" +qa
 	sudo darwin-rebuild switch --flake .#mac
+	npx skills experimental_install
 
 update:
 	node scripts/update-chromium-gost.mjs
 	nix flake update
 	sudo darwin-rebuild switch --flake .#mac
+	npx skills update -g
 
 update-nix:
 	sudo determinate-nixd upgrade
