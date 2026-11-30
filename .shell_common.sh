@@ -49,3 +49,5 @@ gost() {
 if [ -S "$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock" ]; then
   export SSH_AUTH_SOCK="$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
 fi
+
+[ -f "$HOME/.secrets.sh" ] && . "$HOME/.secrets.sh"
