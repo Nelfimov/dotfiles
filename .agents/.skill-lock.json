@@ -180,12 +180,12 @@
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
       "skillPath": "skills/engineering/implement/SKILL.md",
-      "skillFolderHash": "4804b466ab26c9b9d8d42917547db133d1f20a9f",
+      "skillFolderHash": "40ddffb52da65368e3377acaa3fbc7b5683dc304",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-26T09:03:12.305Z",
-      "updatedAt": "2026-11-30T16:07:27.063Z"
+      "updatedAt": "2026-12-01T05:38:17.930Z"
     },
     "codebase-design": {
       "source": "mattpocock/skills",
