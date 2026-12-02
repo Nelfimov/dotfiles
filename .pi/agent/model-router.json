@@ -1,0 +1,27 @@
+{
+  "advisor": {
+    "enabled": true,
+    "model": "typesafe/jev-latest",
+    "reviewEveryRequests": 0,
+    "context": {
+      "toolResults": "none"
+    }
+  },
+  "profiles": {
+    "auto": {
+      "advisor": {
+        "models": ["typesafe/jev-latest"]
+      },
+      "activityPreset": "off",
+      "baselineTier": "medium",
+      "medium": {
+        "model": "openai-codex/gpt-6.2-sol",
+        "thinking": "medium"
+      },
+      "low": {
+        "model": "openai-codex/gpt-6-luna",
+        "thinking": "low"
+      }
+    }
+  }
+}

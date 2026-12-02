@@ -3,7 +3,11 @@
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-5.5",
   "defaultThinkingLevel": "medium",
-  "packages": ["npm:pi-btw"],
+  "packages": [
+    "npm:pi-btw",
+    "npm:@narumitw/pi-usage",
+    "npm:@alexeiled/pi-model-router"
+  ],
   "treeFilterMode": "default",
   "collapseChangelog": true,
   "markdown": {
@@ -19,6 +23,11 @@
     "showTerminalProgress": true
   },
   "showHardwareCursor": true,
-  "defaultTools": ["+codemode"],
-  "hideThinkingBlock": true
+  "defaultTools": [
+    "+codemode"
+  ],
+  "hideThinkingBlock": true,
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.70.4"
+  }
 }
