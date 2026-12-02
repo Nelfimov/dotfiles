@@ -1,13 +1,14 @@
 {
   "lastChangelogVersion": "1.7.0",
-  "defaultProvider": "router",
+  "defaultProvider": "local",
   "defaultModel": "auto",
   "defaultThinkingLevel": "medium",
-  "packages": [
-    "npm:pi-btw",
-    "npm:@narumitw/pi-usage",
-    "npm:@alexeiled/pi-model-router"
+  "enabledModels": [
+    "local/auto",
+    "openai-codex/gpt-6.2-sol",
+    "openai-codex/gpt-6-luna"
   ],
+  "packages": ["npm:pi-btw", "npm:@narumitw/pi-usage"],
   "treeFilterMode": "default",
   "collapseChangelog": true,
   "markdown": {
@@ -26,7 +27,6 @@
   "defaultTools": ["+codemode"],
   "hideThinkingBlock": true,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.70.4",
-    "{\"source\":\"npm:@alexeiled/pi-model-router\",\"scope\":\"user\"}": "0.25.0"
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.70.5"
   }
 }
