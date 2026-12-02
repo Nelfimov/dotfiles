@@ -59,6 +59,7 @@ luac.out
 .pi/agent/npm
 .pi/agent/mcp-auth.json
 .pi/agent/models-store.json
+.pi/agent/model-router-state.json
 
 .agents/skills
 
