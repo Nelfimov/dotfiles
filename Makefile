@@ -12,6 +12,7 @@ update:
 	nix flake update
 	sudo darwin-rebuild switch --flake .#mac
 	npx skills update -g
+	pi update --extensions
 
 update-nix:
 	sudo determinate-nixd upgrade
