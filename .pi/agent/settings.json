@@ -1,13 +1,9 @@
 {
-  "lastChangelogVersion": "1.7.0",
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "lastChangelogVersion": "1.8.0",
   "defaultProvider": "local",
   "defaultModel": "auto",
   "defaultThinkingLevel": "medium",
-  "enabledModels": [
-    "local/auto",
-    "openai-codex/gpt-6.2-sol",
-    "openai-codex/gpt-6-luna"
-  ],
   "packages": ["npm:pi-btw", "npm:@narumitw/pi-usage"],
   "treeFilterMode": "default",
   "collapseChangelog": true,
@@ -30,3 +26,4 @@
     "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.70.5"
   }
 }
+
