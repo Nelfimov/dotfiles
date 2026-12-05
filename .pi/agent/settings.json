@@ -4,7 +4,10 @@
   "defaultProvider": "local",
   "defaultModel": "auto",
   "defaultThinkingLevel": "medium",
-  "packages": ["npm:pi-btw", "npm:@narumitw/pi-usage"],
+  "packages": [
+    "npm:@narumitw/pi-usage",
+    "npm:pi-rex-adapter"
+  ],
   "treeFilterMode": "default",
   "collapseChangelog": true,
   "markdown": {
@@ -20,10 +23,11 @@
     "showTerminalProgress": true
   },
   "showHardwareCursor": true,
-  "defaultTools": ["+codemode"],
+  "defaultTools": [
+    "+codemode"
+  ],
   "hideThinkingBlock": true,
   "extensionChangelogVersions": {
     "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.70.5"
   }
 }
-
