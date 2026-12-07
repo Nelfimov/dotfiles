@@ -6,7 +6,8 @@
   "defaultThinkingLevel": "medium",
   "packages": [
     "npm:@narumitw/pi-usage",
-    "npm:pi-rex-adapter"
+    "npm:pi-rex-adapter",
+    "npm:oh-my-tutor"
   ],
   "treeFilterMode": "default",
   "collapseChangelog": true,
@@ -28,6 +29,6 @@
   ],
   "hideThinkingBlock": true,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.70.5"
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.0"
   }
 }
