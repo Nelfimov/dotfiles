@@ -25,6 +25,35 @@ test('explains unavailable classifier, provider error and low confidence without
   assert.match((await notice(new Error('secret-token'))).message, /ошибка/);
 });
 
+test('quota remains visible when an expired cache entry is invalidated during refresh', async (t) => {
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout', 'setInterval'], now: 1_000_000 });
+  const handlers = {}, events = {};
+  let status, queries = 0;
+  const session = { getSessionId: () => 'session' };
+  const ctx = { model: { provider: 'local', id: 'auto' }, hasUI: true, mode: 'tui', sessionManager: session,
+    ui: { setStatus: (_key, value) => { status = value; } } };
+  register({ registerVirtualModel() {}, on: (name, fn) => { handlers[name] = fn; }, events: {
+    on: (name, fn) => { events[name] = fn; },
+    emit: (_name, request) => {
+      if (++queries === 2) events['usage:changed:v1']({ session, sessionId: 'session', providerId: 'openai-codex', reason: 'invalidated' });
+      request.respond({ status: 'ready', providerId: 'openai-codex', expiresAt: Date.now() + 300_000,
+        report: { providerId: 'openai-codex', semantics: { kind: 'consumer-subscription' },
+          buckets: [{ groupId: 'codex', unit: 'percent', windowMinutes: 300, remaining: queries === 1 ? 80 : 79 }] } });
+    },
+  } });
+  t.after(() => handlers.session_shutdown());
+  handlers.session_start({}, ctx);
+  t.mock.timers.tick(1);
+  await Promise.resolve(); await Promise.resolve(); await Promise.resolve();
+  assert.match(status, /80%/);
+  t.mock.timers.tick(300_000);
+  await Promise.resolve(); await Promise.resolve(); await Promise.resolve();
+  assert.equal(status, 'Codex quota: unavailable');
+  t.mock.timers.tick(3_000);
+  await Promise.resolve(); await Promise.resolve(); await Promise.resolve();
+  assert.match(status, /79%/);
+});
+
 test('a confident handoff still continues and a confident completed answer stays silent', async () => {
   const result = (choice) => ({ stopReason: 'stop', answers: { recovery: { type: 'choice', choice, probabilities: { [choice]: 0.99 } } } });
   assert.equal((await notice(result('handoff'))).action.continue, true);

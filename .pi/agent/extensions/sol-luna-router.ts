@@ -210,6 +210,7 @@ export default function (pi: ExtensionAPI) {
     let next: ReturnType<typeof setTimeout>;
     let starting = true;
     let revision = 0;
+    let retriedInvalidation = false;
     const render = () => {
       if (!current()) return;
       const now = Date.now();
@@ -223,10 +224,13 @@ export default function (pi: ExtensionAPI) {
       const stamp = revision;
       const result = await queryQuota(pi, ctx, id, AbortSignal.any([owner.signal, AbortSignal.timeout(15_000)]));
       if (!current()) return;
-      data = revision === stamp ? codexQuota(result) : undefined;
+      const invalidated = revision !== stamp;
+      data = invalidated ? undefined : codexQuota(result);
       starting = false;
       render();
-      const delay = record(result)?.reason === 'not-ready' ? 3_000 : 5 * MINUTE;
+      const retryInvalidation = invalidated && !retriedInvalidation;
+      retriedInvalidation = invalidated;
+      const delay = retryInvalidation || record(result)?.reason === 'not-ready' ? 3_000 : 5 * MINUTE;
       const untilExpiry = data ? data.expiresAt - Date.now() : delay;
       next = setTimeout(refresh, Math.max(1000, Math.min(5 * MINUTE, untilExpiry)));
     }
