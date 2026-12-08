@@ -1,12 +1,11 @@
 {
   "$schema": "https://pi.dev/schemas/mcp.schema.json",
   "mcpServers": {
-    "rees46-tasks": {
-      "url": "https://tasks.r46.dev/mcp"
-    },
     "safari": {
       "command": "/usr/bin/safaridriver",
-      "args": ["--mcp"]
+      "args": [
+        "--mcp"
+      ]
     },
     "chrome": {
       "command": "npx",
@@ -16,6 +15,12 @@
         "--browserUrl=http://127.0.0.1:9222",
         "--categoryExperimentalWebmcp"
       ]
+    },
+    "rees46-tasks": {
+      "url": "https://tasks.r46.dev/mcp",
+      "oauth": {
+        "clientId": "mcp"
+      }
     }
   }
 }
