@@ -77,5 +77,6 @@ luac.out
 
 .config/jj/repos/
 
+.config/glab-cli/minder-prompt.json
 .config/glab-cli/config.*
 .config/glab-cli/recover/
