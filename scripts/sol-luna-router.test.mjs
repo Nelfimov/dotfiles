@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import register from '../.pi/agent/extensions/sol-luna-router.ts';
 
-async function notice(result, available = true) {
+async function notice(result, available = true, text = 'Статус: не завершено — нужна помощь с решением.\nНе смог завершить работу.') {
   const handlers = {};
   const messages = [];
   register({ registerVirtualModel() {}, on: (name, fn) => { handlers[name] = fn; }, events: { on() {} } });
-  const message = { role: 'assistant', provider: 'openai-codex', model: 'gpt-6.1-terra', stopReason: 'stop', content: [{ type: 'text', text: 'Работа не завершена.' }] };
+  const message = { role: 'assistant', provider: 'openai-codex', model: 'gpt-6.1-terra', stopReason: 'stop', content: [{ type: 'text', text }] };
   const ctx = { model: { provider: 'local', id: 'auto' }, modelRegistry: {
     findOfType: () => available ? {} : undefined,
     classify: async () => { if (result instanceof Error) throw result; return result; },
@@ -83,6 +83,23 @@ test('quota remains visible when an expired cache entry is invalidated during re
   t.mock.timers.tick(3_000);
   await Promise.resolve(); await Promise.resolve(); await Promise.resolve();
   assert.match(status, /79%/);
+});
+
+test('review handoff blocks write-capable tools but allows reading', async () => {
+  const result = { stopReason: 'stop', answers: { recovery: { type: 'choice', choice: 'review', probabilities: { review: 0.99 } } } };
+  const review = (await notice(result, true, 'Статус: не завершено — требуется решение пользователя.\nНужно выбрать приоритет требований.')).action.entries.at(-1);
+  assert.deepEqual(await notice(result, true, 'Работа не завершена.'), { action: undefined, message: undefined });
+  let router;
+  const handlers = {};
+  register({ registerVirtualModel: (value) => { router = value; }, on: (name, fn) => { handlers[name] = fn; }, events: { on() {} } });
+  const ctx = { modelRegistry: { find: (provider, id) => ({ provider, id }) },
+    sessionManager: { getBranch: () => [review] } };
+  const selected = await router.route({ reason: 'continuation', messages: [{ role: 'user', content: review.content }],
+    previous: { model: { provider: 'openai-codex', id: 'gpt-6.1-terra' }, thinkingLevel: 'low' } }, ctx);
+  assert.equal(selected.model.id, 'gpt-6.2-sol');
+  assert.equal(handlers.tool_call({ toolName: 'read' }, ctx), undefined);
+  assert.equal(handlers.tool_call({ toolName: 'bash' }, ctx).block, true);
+  assert.equal(handlers.tool_call({ toolName: 'edit' }, ctx).block, true);
 });
 
 test('a confident handoff continues on Sol and a completed answer stays silent', async () => {
