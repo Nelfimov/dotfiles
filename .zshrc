@@ -23,8 +23,6 @@ if [[ $- == *i* ]]; then
     eval "$(zoxide init zsh --cmd z)"
   fi
 
-  zstyle ':completion:*:*:ssh:*' hosts $(awk '/^Host / {print $2}' ~/.ssh/config ~/.ssh/known_hosts 2>/dev/null | tr ' ' '\n' | sort -u)
-
   # The following lines have been added by Docker Desktop to enable Docker CLI completions.
   if [ -d /Users/nelfimov/.docker/completions ]; then
     fpath=(/Users/nelfimov/.docker/completions $fpath)
@@ -42,20 +40,14 @@ if [[ $- == *i* ]]; then
   function direnv_shell_prompt() {
     [[ -n "${DIRENV_FILE:-}" ]] && echo "%F{112}(direnv)%f "
   }
-  function kubectl_shell_prompt() {
-    command -v kubectl >/dev/null 2>&1 || return
-    kubectl config current-context 2>/dev/null || return
-  }
-
   COLOR_DEF=$'%f'
   COLOR_USR=$'%F{243}'
   COLOR_DIR=$'%F{197}'
   COLOR_GIT=$'%F{39}'
-  COLOR_KUBE=$'%F{cyan}'
   setopt PROMPT_SUBST
   # /Git highlighting
   NEWLINE=$'\n'
-  export PROMPT="%{$fg[yellow]%}%D{%f/%m} %D{%H:%M:%S} \$(direnv_shell_prompt)${COLOR_DIR}%~ ${COLOR_GIT}\$(parse_git_branch) ${COLOR_KUBE}\$(kubectl_shell_prompt)${COLOR_DEF}${NEWLINE}$ "
+  export PROMPT="%{$fg[yellow]%}%D{%f/%m} %D{%H:%M:%S} \$(direnv_shell_prompt)${COLOR_DIR}%~ ${COLOR_GIT}\$(parse_git_branch) ${COLOR_DEF}${NEWLINE}$ "
 
   if command -v fzf >/dev/null 2>&1; then
     source <(fzf --zsh)
@@ -74,15 +66,6 @@ fi
 # PostgreSQL exec
 if [ -d /opt/homebrew/opt/libpq/bin ] && [[ ":$PATH:" != *":/opt/homebrew/opt/libpq/bin:"* ]]; then
   export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
-fi
-
-# RubyGems executables
-if command -v ruby >/dev/null 2>&1; then
-  ruby_gem_bin="$(ruby -e 'print Gem.bindir')"
-  if [[ ":$PATH:" != *":$ruby_gem_bin:"* ]]; then
-    export PATH="$ruby_gem_bin:$PATH"
-  fi
-  unset ruby_gem_bin
 fi
 
 # Use brew curl with QUIC support
