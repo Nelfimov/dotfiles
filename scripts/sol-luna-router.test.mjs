@@ -16,6 +16,37 @@ async function notice(result, available = true) {
   return { action, message: messages[0] };
 }
 
+test('routes model and reasoning together, falling back to Terra low on uncertainty', async () => {
+  let router;
+  register({ registerVirtualModel: (value) => { router = value; }, on() {}, events: { on() {} } });
+  const request = { reason: 'user', messages: [{ role: 'user', content: 'Реализуй метод.' }] };
+  const ctx = { modelRegistry: { find: (provider, id) => ({ provider, id }), findOfType: () => ({}) } };
+  const choice = (value, probability) => ({ type: 'choice', choice: value, probabilities: { [value]: probability } });
+  for (const [model, reasoning, id, effort] of [
+    ['luna', 'low', 'gpt-6-luna', 'low'], ['luna', 'medium', 'gpt-6-luna', 'medium'],
+    ['terra', 'low', 'gpt-6.1-terra', 'low'], ['terra', 'medium', 'gpt-6.1-terra', 'medium'],
+    ['sol', 'low', 'gpt-6.2-sol', 'low'], ['sol', 'medium', 'gpt-6.2-sol', 'medium'],
+  ]) {
+    ctx.modelRegistry.classify = async () => ({ stopReason: 'stop', answers: { route: choice(model, 0.9), reasoning: choice(reasoning, 0.9) } });
+    const result = await router.route(request, ctx);
+    assert.equal(result.model.id, id);
+    assert.equal(result.thinkingLevel, effort);
+    assert.deepEqual(await router.route({ ...request, reason: 'continuation', previous: result }, ctx), result);
+    assert.deepEqual(await router.route({ ...request, reason: 'retry', failed: result }, ctx), result);
+  }
+  for (const result of [
+    { stopReason: 'stop', answers: { route: choice('sol', 0.84), reasoning: choice('medium', 0.99) } },
+    { stopReason: 'stop', answers: { route: choice('sol', 0.99), reasoning: choice('medium', 0.84) } },
+    { stopReason: 'stop', answers: { route: choice('sol', 0.99) } },
+    { stopReason: 'stop', answers: { route: choice('sol', 1.1), reasoning: choice('medium', 0.99) } },
+    { stopReason: 'error', answers: {} },
+    new Error('offline'),
+  ]) {
+    ctx.modelRegistry.classify = async () => { if (result instanceof Error) throw result; return result; };
+    assert.deepEqual(await router.route(request, ctx), { model: { provider: 'openai-codex', id: 'gpt-6.1-terra' }, thinkingLevel: 'low' });
+  }
+});
+
 test('explains unavailable classifier, provider error and low confidence without exposing secrets', async () => {
   assert.match((await notice(undefined, false)).message, /Jev не найден/);
   assert.match((await notice({ stopReason: 'error', errorMessage: 'API error (401): secret-token' })).message, /HTTP 401/);
@@ -54,8 +85,17 @@ test('quota remains visible when an expired cache entry is invalidated during re
   assert.match(status, /79%/);
 });
 
-test('a confident handoff still continues and a confident completed answer stays silent', async () => {
+test('a confident handoff continues on Sol and a completed answer stays silent', async () => {
   const result = (choice) => ({ stopReason: 'stop', answers: { recovery: { type: 'choice', choice, probabilities: { [choice]: 0.99 } } } });
-  assert.equal((await notice(result('handoff'))).action.continue, true);
+  const handoff = (await notice(result('handoff'))).action;
+  assert.equal(handoff.continue, true);
+  let router;
+  register({ registerVirtualModel: (value) => { router = value; }, on() {}, events: { on() {} } });
+  const ctx = { modelRegistry: { find: (provider, id) => ({ provider, id }) } };
+  const request = { reason: 'continuation', messages: [{ role: 'user', content: handoff.entries.at(-1).content }],
+    previous: { model: { provider: 'openai-codex', id: 'gpt-6.1-terra' }, thinkingLevel: 'low' } };
+  const selected = await router.route(request, ctx);
+  assert.deepEqual(selected, { model: { provider: 'openai-codex', id: 'gpt-6.2-sol' }, thinkingLevel: 'medium' });
+  assert.deepEqual(await router.route({ ...request, previous: selected }, ctx), selected);
   assert.deepEqual(await notice(result('done')), { action: undefined, message: undefined });
 });
