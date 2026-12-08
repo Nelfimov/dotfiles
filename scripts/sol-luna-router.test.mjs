@@ -5,7 +5,7 @@ import register from '../.pi/agent/extensions/sol-luna-router.ts';
 async function notice(result, available = true, text = 'Статус: не завершено — нужна помощь с решением.\nНе смог завершить работу.') {
   const handlers = {};
   const messages = [];
-  register({ registerVirtualModel() {}, on: (name, fn) => { handlers[name] = fn; }, events: { on() {} } });
+  register({ registerEntryRenderer() {}, registerVirtualModel() {}, on: (name, fn) => { handlers[name] = fn; }, events: { on() {} } });
   const message = { role: 'assistant', provider: 'openai-codex', model: 'gpt-6.1-terra', stopReason: 'stop', content: [{ type: 'text', text }] };
   const ctx = { model: { provider: 'local', id: 'auto' }, modelRegistry: {
     findOfType: () => available ? {} : undefined,
@@ -18,7 +18,7 @@ async function notice(result, available = true, text = 'Статус: не за�
 
 test('routes model and reasoning together, falling back to Terra low on uncertainty', async () => {
   let router;
-  register({ registerVirtualModel: (value) => { router = value; }, on() {}, events: { on() {} } });
+  register({ registerEntryRenderer() {}, registerVirtualModel: (value) => { router = value; }, on() {}, events: { on() {} } });
   const request = { reason: 'user', messages: [{ role: 'user', content: 'Реализуй метод.' }] };
   const ctx = { modelRegistry: { find: (provider, id) => ({ provider, id }), findOfType: () => ({}) } };
   const choice = (value, probability) => ({ type: 'choice', choice: value, probabilities: { [value]: probability } });
@@ -47,6 +47,22 @@ test('routes model and reasoning together, falling back to Terra low on uncertai
   }
 });
 
+test('reports model, classification and total token usage once the request settles', async () => {
+  const handlers = {}, entries = [];
+  let router;
+  register({ registerEntryRenderer() {}, registerVirtualModel: (value) => { router = value; },
+    appendEntry: (type, data) => entries.push({ type, data }), on: (name, fn) => { handlers[name] = fn; }, events: { on() {} } });
+  const choice = (value) => ({ type: 'choice', choice: value, probabilities: { [value]: 0.9 } });
+  const branch = [{ type: 'message', message: { role: 'user', content: 'Тест' } },
+    ...[1, 2].map(() => ({ type: 'message', message: { role: 'assistant', provider: 'openai-codex', model: 'gpt-6-luna', thinkingLevel: 'low', usage: { input: 10, output: 3, cacheRead: 7 } } }))];
+  const ctx = { model: { provider: 'local', id: 'auto' }, sessionManager: { getBranch: () => branch },
+    modelRegistry: { find: (provider, id) => ({ provider, id }), findOfType: () => ({}),
+      classify: async () => ({ stopReason: 'stop', answers: { route: choice('luna'), reasoning: choice('low') } }) } };
+  await router.route({ reason: 'user', messages: [{ role: 'user', content: 'Тест' }] }, ctx);
+  handlers.agent_settled({ aborted: false }, ctx);
+  assert.match(entries[0].data.text, /gpt-6-luna low.*luna 90%.*вход 20, кэш 14, выход 6/);
+});
+
 test('explains unavailable classifier, provider error and low confidence without exposing secrets', async () => {
   assert.match((await notice(undefined, false)).message, /Jev не найден/);
   assert.match((await notice({ stopReason: 'error', errorMessage: 'API error (401): secret-token' })).message, /HTTP 401/);
@@ -63,7 +79,7 @@ test('quota remains visible when an expired cache entry is invalidated during re
   const session = { getSessionId: () => 'session' };
   const ctx = { model: { provider: 'local', id: 'auto' }, hasUI: true, mode: 'tui', sessionManager: session,
     ui: { setStatus: (_key, value) => { status = value; } } };
-  register({ registerVirtualModel() {}, on: (name, fn) => { handlers[name] = fn; }, events: {
+  register({ registerEntryRenderer() {}, registerVirtualModel() {}, on: (name, fn) => { handlers[name] = fn; }, events: {
     on: (name, fn) => { events[name] = fn; },
     emit: (_name, request) => {
       if (++queries === 2) events['usage:changed:v1']({ session, sessionId: 'session', providerId: 'openai-codex', reason: 'invalidated' });
@@ -91,7 +107,7 @@ test('review handoff blocks write-capable tools but allows reading', async () =>
   assert.deepEqual(await notice(result, true, 'Работа не завершена.'), { action: undefined, message: undefined });
   let router;
   const handlers = {};
-  register({ registerVirtualModel: (value) => { router = value; }, on: (name, fn) => { handlers[name] = fn; }, events: { on() {} } });
+  register({ registerEntryRenderer() {}, registerVirtualModel: (value) => { router = value; }, on: (name, fn) => { handlers[name] = fn; }, events: { on() {} } });
   const ctx = { modelRegistry: { find: (provider, id) => ({ provider, id }) },
     sessionManager: { getBranch: () => [review] } };
   const selected = await router.route({ reason: 'continuation', messages: [{ role: 'user', content: review.content }],
@@ -107,7 +123,7 @@ test('a confident handoff continues on Sol and a completed answer stays silent',
   const handoff = (await notice(result('handoff'))).action;
   assert.equal(handoff.continue, true);
   let router;
-  register({ registerVirtualModel: (value) => { router = value; }, on() {}, events: { on() {} } });
+  register({ registerEntryRenderer() {}, registerVirtualModel: (value) => { router = value; }, on() {}, events: { on() {} } });
   const ctx = { modelRegistry: { find: (provider, id) => ({ provider, id }) } };
   const request = { reason: 'continuation', messages: [{ role: 'user', content: handoff.entries.at(-1).content }],
     previous: { model: { provider: 'openai-codex', id: 'gpt-6.1-terra' }, thinkingLevel: 'low' } };

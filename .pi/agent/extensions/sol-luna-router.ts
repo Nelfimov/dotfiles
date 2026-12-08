@@ -12,7 +12,7 @@ const MINUTE = 60_000;
 async function chooseModel(request: ModelRouteRequest, ctx: ExtensionContext) {
   const { signal } = request;
   signal?.throwIfAborted();
-  const fallback = { id: TERRA, thinkingLevel: 'low' as const };
+  const fallback = { id: TERRA, thinkingLevel: 'low' as const, reason: 'запасной вариант: Jev недоступен или не уверен' };
   const sticky = request.failed ?? request.previous;
   if (request.reason === 'continuation' || request.reason === 'retry') {
     const last = request.messages.at(-1);
@@ -26,12 +26,12 @@ async function chooseModel(request: ModelRouteRequest, ctx: ExtensionContext) {
   if (request.reason !== 'user') return fallback;
 
   const content = request.messages.findLast((message) => message.role === 'user')?.content;
-  if (Array.isArray(content) && content.some((block) => block.type === 'image')) return fallback;
+  if (Array.isArray(content) && content.some((block) => block.type === 'image')) return { ...fallback, reason: 'запасной вариант: изображение' };
   const prompt = (typeof content === 'string' ? content : content?.flatMap((block) =>
     block.type === 'text' ? [block.text] : []).join('\n'))?.trim();
-  if (!prompt || prompt.length > 16_000) return fallback;
+  if (!prompt || prompt.length > 16_000) return { ...fallback, reason: 'запасной вариант: пустой или слишком длинный запрос' };
   const jev = ctx.modelRegistry.findOfType('classifier', 'typesafe', 'jev-latest');
-  if (!jev) return fallback;
+  if (!jev) return { ...fallback, reason: 'запасной вариант: Jev не найден' };
 
   const deadline = AbortSignal.timeout(2_000);
   try {
@@ -59,12 +59,23 @@ async function chooseModel(request: ModelRouteRequest, ctx: ExtensionContext) {
     }, { signal: signal ? AbortSignal.any([signal, deadline]) : deadline, maxRetries: 0 });
     const route = result.answers?.route;
     const reasoning = result.answers?.reasoning;
+    const jevTokens = result.usage?.totalTokens;
+    const jevUsage = typeof jevTokens === 'number' && Number.isFinite(jevTokens) ? `, Jev выбор ${jevTokens} токенов` : '';
     const ids: Record<string, string> = { luna: LUNA, terra: TERRA, sol: SOL };
     if (!deadline.aborted && result.stopReason === 'stop' && route?.type === 'choice' && reasoning?.type === 'choice' &&
         Object.hasOwn(ids, route.choice) && (reasoning.choice === 'low' || reasoning.choice === 'medium') &&
         route.probabilities?.[route.choice] >= 0.85 && route.probabilities[route.choice] <= 1 &&
         reasoning.probabilities?.[reasoning.choice] >= 0.85 && reasoning.probabilities[reasoning.choice] <= 1) {
-      return { id: ids[route.choice], thinkingLevel: reasoning.choice };
+      return { id: ids[route.choice], thinkingLevel: reasoning.choice, reason: `Jev: ${route.choice} ${Math.round(route.probabilities[route.choice] * 100)}%, ${reasoning.choice} ${Math.round(reasoning.probabilities[reasoning.choice] * 100)}%${jevUsage}` };
+    }
+    if (deadline.aborted) fallback.reason = 'запасной вариант: время ожидания Jev истекло';
+    else if (result.stopReason !== 'stop') fallback.reason = 'запасной вариант: ошибка Jev';
+    else if (route?.type === 'choice' && reasoning?.type === 'choice') {
+      const modelProbability = route.probabilities?.[route.choice];
+      const effortProbability = reasoning.probabilities?.[reasoning.choice];
+      if (Number.isFinite(modelProbability) && Number.isFinite(effortProbability)) {
+        fallback.reason = `запасной вариант: Jev ${Math.round(modelProbability * 100)}% / ${Math.round(effortProbability * 100)}%, порог 85%${jevUsage}`;
+      }
     }
   } catch {
     // Classification failure must not stop generation.
@@ -140,14 +151,38 @@ function countdown(resetsAt: number, now: number) {
 }
 
 export default function (pi: ExtensionAPI) {
+  let routeReason = '';
+  pi.registerEntryRenderer<{ text: string }>('router-report', (entry, _options, theme) => ({
+    invalidate() {}, render(width) {
+      const chars = Array.from(entry.data?.text ?? '');
+      const lines: string[] = [];
+      for (let i = 0; i < chars.length; i += Math.max(1, width)) lines.push(theme.fg('dim', chars.slice(i, i + Math.max(1, width)).join('')));
+      return lines;
+    },
+  }));
   pi.registerVirtualModel({
     provider: 'local', id: 'auto', name: 'Auto (Luna / Terra / Sol)', contextWindow: 272_000, maxTokens: 128_000,
     async route(request, ctx) {
       const choice = await chooseModel(request, ctx);
       const model = ctx.modelRegistry.find(CODEX, choice.id) ?? ctx.modelRegistry.find(CODEX, TERRA);
       if (!model) throw new Error(`Missing ${CODEX}/${TERRA}; check /login and /model.`);
+      if (request.reason === 'user') routeReason = model.id === choice.id ? choice.reason ?? 'запасной вариант' : 'выбранная модель недоступна';
       return { model, thinkingLevel: model.id === choice.id ? choice.thinkingLevel : 'low' };
     },
+  });
+
+  pi.on('agent_settled', (event, ctx) => {
+    if (event.aborted || !isAuto(ctx.model)) return;
+    const branch = ctx.sessionManager.getBranch();
+    const start = branch.findLastIndex((entry) => entry.type === 'message' && entry.message.role === 'user');
+    if (start < 0) return;
+    const replies = branch.slice(start + 1).flatMap((entry) => entry.type === 'message' && entry.message.role === 'assistant' && entry.message.provider === CODEX ? [entry.message] : []);
+    if (!replies.length) return;
+    const models = [...new Set(replies.map((message) => `${message.model} ${message.thinkingLevel ?? '?'}`))].join(' → ');
+    const handoff = replies.some((message) => message.model === TERRA) && replies.some((message) => message.model === SOL) ? ' · передача Terra → Sol' : '';
+    const usage = replies.reduce((sum, message) => ({ input: sum.input + (message.usage?.input ?? 0), cache: sum.cache + (message.usage?.cacheRead ?? 0), output: sum.output + (message.usage?.output ?? 0) }), { input: 0, cache: 0, output: 0 });
+    pi.appendEntry('router-report', { text: `Маршрут: ${models} · ${routeReason || 'продолжение'}${handoff} · токены: вход ${usage.input}, кэш ${usage.cache}, выход ${usage.output}` });
+    routeReason = '';
   });
 
   pi.on('turn_end', async (event, ctx) => {
