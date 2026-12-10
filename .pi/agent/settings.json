@@ -29,6 +29,6 @@
   ],
   "hideThinkingBlock": true,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.0"
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.1"
   }
 }

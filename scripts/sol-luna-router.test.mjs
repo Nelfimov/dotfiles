@@ -18,7 +18,7 @@ async function notice(result, available = true, text = 'Статус: не за�
 
 test('routes model and reasoning together, falling back to Terra low on uncertainty', async () => {
   let router;
-  register({ registerEntryRenderer() {}, registerVirtualModel: (value) => { router = value; }, on() {}, events: { on() {} } });
+  register({ registerEntryRenderer() {}, appendEntry() {}, registerVirtualModel: (value) => { router = value; }, on() {}, events: { on() {} } });
   const request = { reason: 'user', messages: [{ role: 'user', content: 'Реализуй метод.' }] };
   const ctx = { modelRegistry: { find: (provider, id) => ({ provider, id }), findOfType: () => ({}) } };
   const choice = (value, probability) => ({ type: 'choice', choice: value, probabilities: { [value]: probability } });
@@ -34,10 +34,17 @@ test('routes model and reasoning together, falling back to Terra low on uncertai
     assert.deepEqual(await router.route({ ...request, reason: 'continuation', previous: result }, ctx), result);
     assert.deepEqual(await router.route({ ...request, reason: 'retry', failed: result }, ctx), result);
   }
+  for (const [result, id, effort] of [
+    [{ stopReason: 'stop', answers: { route: choice('sol', 0.75), reasoning: choice('medium', 0.75) } }, 'gpt-6.2-sol', 'medium'],
+    [{ stopReason: 'stop', answers: { route: choice('sol', 0.76), reasoning: choice('medium', 0.56) } }, 'gpt-6.2-sol', 'low'],
+    [{ stopReason: 'stop', answers: { route: choice('sol', 0.99), reasoning: choice('medium', 0.749) } }, 'gpt-6.2-sol', 'low'],
+    [{ stopReason: 'stop', answers: { route: choice('sol', 0.99) } }, 'gpt-6.2-sol', 'low'],
+  ]) {
+    ctx.modelRegistry.classify = async () => result;
+    assert.deepEqual(await router.route(request, ctx), { model: { provider: 'openai-codex', id }, thinkingLevel: effort });
+  }
   for (const result of [
-    { stopReason: 'stop', answers: { route: choice('sol', 0.84), reasoning: choice('medium', 0.99) } },
-    { stopReason: 'stop', answers: { route: choice('sol', 0.99), reasoning: choice('medium', 0.84) } },
-    { stopReason: 'stop', answers: { route: choice('sol', 0.99) } },
+    { stopReason: 'stop', answers: { route: choice('sol', 0.749), reasoning: choice('medium', 0.99) } },
     { stopReason: 'stop', answers: { route: choice('sol', 1.1), reasoning: choice('medium', 0.99) } },
     { stopReason: 'error', answers: {} },
     new Error('offline'),
@@ -45,6 +52,20 @@ test('routes model and reasoning together, falling back to Terra low on uncertai
     ctx.modelRegistry.classify = async () => { if (result instanceof Error) throw result; return result; };
     assert.deepEqual(await router.route(request, ctx), { model: { provider: 'openai-codex', id: 'gpt-6.1-terra' }, thinkingLevel: 'low' });
   }
+});
+
+test('shows Jev choices before dispatch, including fallback reason', async () => {
+  let router, entry;
+  register({ registerEntryRenderer() {}, appendEntry: (_type, data) => { entry = data; }, registerVirtualModel: (value) => { router = value; }, on() {}, events: { on() {} } });
+  const ctx = { hasUI: true, ui: {}, modelRegistry: {
+    find: (provider, id) => ({ provider, id }), findOfType: () => ({}),
+    classify: async () => ({ stopReason: 'stop', answers: {
+      route: { type: 'choice', choice: 'sol', probabilities: { sol: 0.76 } },
+      reasoning: { type: 'choice', choice: 'medium', probabilities: { medium: 0.56 } },
+    } }),
+  } };
+  await router.route({ reason: 'user', messages: [{ role: 'user', content: 'Тест' }] }, ctx);
+  assert.match(entry.text, /gpt-6.2-sol low.*sol 76%.*medium 56%.*low/);
 });
 
 test('reports model, classification and total token usage once the request settles', async () => {
@@ -60,14 +81,16 @@ test('reports model, classification and total token usage once the request settl
       classify: async () => ({ stopReason: 'stop', answers: { route: choice('luna'), reasoning: choice('low') } }) } };
   await router.route({ reason: 'user', messages: [{ role: 'user', content: 'Тест' }] }, ctx);
   handlers.agent_settled({ aborted: false }, ctx);
-  assert.match(entries[0].data.text, /gpt-6-luna low.*luna 90%.*вход 20, кэш 14, выход 6/);
+  assert.match(entries[0].data.text, /gpt-6-luna low.*luna 90%/);
+  assert.match(entries.at(-1).data.text, /gpt-6-luna low.*luna 90%.*вход 20, кэш 14, выход 6/);
 });
 
 test('explains unavailable classifier, provider error and low confidence without exposing secrets', async () => {
   assert.match((await notice(undefined, false)).message, /Jev не найден/);
   assert.match((await notice({ stopReason: 'error', errorMessage: 'API error (401): secret-token' })).message, /HTTP 401/);
   assert.doesNotMatch((await notice({ stopReason: 'error', errorMessage: 'API error (401): secret-token' })).message, /secret-token/);
-  assert.match((await notice({ stopReason: 'stop', answers: { recovery: { type: 'choice', choice: 'handoff', probabilities: { handoff: 0.6 } } } })).message, /60%.*85%/);
+  assert.match((await notice({ stopReason: 'stop', answers: { recovery: { type: 'choice', choice: 'handoff', probabilities: { handoff: 0.749 } } } })).message, /74%.*75%/);
+  assert.equal((await notice({ stopReason: 'stop', answers: { recovery: { type: 'choice', choice: 'handoff', probabilities: { handoff: 0.75 } } } })).action.continue, true);
   assert.deepEqual(await notice({ stopReason: 'stop', answers: { recovery: { type: 'choice', choice: 'done', probabilities: { done: 0.8 } } } }), { action: undefined, message: undefined });
   assert.match((await notice(new Error('secret-token'))).message, /ошибка/);
 });

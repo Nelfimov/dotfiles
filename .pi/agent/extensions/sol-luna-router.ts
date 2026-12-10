@@ -62,20 +62,19 @@ async function chooseModel(request: ModelRouteRequest, ctx: ExtensionContext) {
     const jevTokens = result.usage?.totalTokens;
     const jevUsage = typeof jevTokens === 'number' && Number.isFinite(jevTokens) ? `, Jev выбор ${jevTokens} токенов` : '';
     const ids: Record<string, string> = { luna: LUNA, terra: TERRA, sol: SOL };
-    if (!deadline.aborted && result.stopReason === 'stop' && route?.type === 'choice' && reasoning?.type === 'choice' &&
-        Object.hasOwn(ids, route.choice) && (reasoning.choice === 'low' || reasoning.choice === 'medium') &&
-        route.probabilities?.[route.choice] >= 0.85 && route.probabilities[route.choice] <= 1 &&
-        reasoning.probabilities?.[reasoning.choice] >= 0.85 && reasoning.probabilities[reasoning.choice] <= 1) {
-      return { id: ids[route.choice], thinkingLevel: reasoning.choice, reason: `Jev: ${route.choice} ${Math.round(route.probabilities[route.choice] * 100)}%, ${reasoning.choice} ${Math.round(reasoning.probabilities[reasoning.choice] * 100)}%${jevUsage}` };
-    }
+    const modelProbability = route?.type === 'choice' ? route.probabilities?.[route.choice] : undefined;
+    const effortProbability = reasoning?.type === 'choice' ? reasoning.probabilities?.[reasoning.choice] : undefined;
     if (deadline.aborted) fallback.reason = 'запасной вариант: время ожидания Jev истекло';
     else if (result.stopReason !== 'stop') fallback.reason = 'запасной вариант: ошибка Jev';
-    else if (route?.type === 'choice' && reasoning?.type === 'choice') {
-      const modelProbability = route.probabilities?.[route.choice];
-      const effortProbability = reasoning.probabilities?.[reasoning.choice];
-      if (Number.isFinite(modelProbability) && Number.isFinite(effortProbability)) {
-        fallback.reason = `запасной вариант: Jev ${Math.round(modelProbability * 100)}% / ${Math.round(effortProbability * 100)}%, порог 85%${jevUsage}`;
-      }
+    else if (route?.type === 'choice' && Object.hasOwn(ids, route.choice) &&
+        typeof modelProbability === 'number' && Number.isFinite(modelProbability) && modelProbability >= 0 && modelProbability <= 1) {
+      const modelInfo = `${route.choice} ${Math.floor(modelProbability * 100)}%`;
+      const validEffort = reasoning?.type === 'choice' && (reasoning.choice === 'low' || reasoning.choice === 'medium') &&
+        typeof effortProbability === 'number' && Number.isFinite(effortProbability) && effortProbability >= 0 && effortProbability <= 1;
+      const effort = validEffort && reasoning.choice === 'medium' && effortProbability >= 0.75 ? 'medium' : 'low';
+      const effortInfo = validEffort ? `${reasoning.choice} ${Math.floor(effortProbability * 100)}%${reasoning.choice === 'medium' && effort === 'low' ? ' → low (порог 75%)' : ''}` : 'уровень: low (нет ответа Jev)';
+      if (modelProbability >= 0.75) return { id: ids[route.choice], thinkingLevel: effort, reason: `Jev: ${modelInfo}, ${effortInfo}${jevUsage}` };
+      fallback.reason = `запасной вариант: Jev ${modelInfo}, порог модели 75%; ${effortInfo}${jevUsage}`;
     }
   } catch {
     // Classification failure must not stop generation.
@@ -166,7 +165,10 @@ export default function (pi: ExtensionAPI) {
       const choice = await chooseModel(request, ctx);
       const model = ctx.modelRegistry.find(CODEX, choice.id) ?? ctx.modelRegistry.find(CODEX, TERRA);
       if (!model) throw new Error(`Missing ${CODEX}/${TERRA}; check /login and /model.`);
-      if (request.reason === 'user') routeReason = model.id === choice.id ? choice.reason ?? 'запасной вариант' : 'выбранная модель недоступна';
+      if (request.reason === 'user') {
+        routeReason = model.id === choice.id ? choice.reason ?? 'запасной вариант' : 'выбранная модель недоступна';
+        pi.appendEntry('router-report', { text: `Маршрут: ${model.id} ${model.id === choice.id ? choice.thinkingLevel : 'low'} · ${routeReason}` });
+      }
       return { model, thinkingLevel: model.id === choice.id ? choice.thinkingLevel : 'low' };
     },
   });
@@ -228,8 +230,8 @@ export default function (pi: ExtensionAPI) {
           reason = 'некорректный ответ Jev';
         } else if (answer.choice === 'done') {
           decision = 'done';
-        } else if (probability < 0.85) {
-          reason = `Jev не уверен: ${Math.round(probability * 100)}%, порог 85%`;
+        } else if (probability < 0.75) {
+          reason = `Jev не уверен: ${Math.floor(probability * 100)}%, порог 75%`;
         } else {
           decision = answer.choice as typeof decision;
         }
