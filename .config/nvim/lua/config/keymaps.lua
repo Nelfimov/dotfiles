@@ -21,6 +21,9 @@ map({ "n", "x" }, "<leader>gY", function()
     what = "permalink",
     open = function(url)
       vim.fn.setreg("+", url)
+      if vim.env.REX_BLOCK then
+        require("vim.ui.clipboard.osc52").copy("+")({ url }, "v")
+      end
     end,
     notify = false,
   })
