@@ -11,7 +11,7 @@ update:
 	node scripts/update-chromium-gost.mjs
 	nix flake update
 	sudo darwin-rebuild switch --flake .#mac
-	npx skills update -g
+	npx skills update -gy
 	pi update --extensions
 
 update-nix:
