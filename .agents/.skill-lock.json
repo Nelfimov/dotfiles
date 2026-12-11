@@ -20,15 +20,15 @@
   ],
   "skills": {
     "ask-matt": {
-      "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
       "installedAt": "2026-11-19T09:10:28.439Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "b1734482407b989385050967838059194c527f3e",
+      "skillFolderHash": "5335e4c6f4d929dbc85083247dab246859da1f8b",
       "skillPath": "skills/engineering/ask-matt/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-08T06:12:36.501Z"
+      "updatedAt": "2026-12-11T03:44:13.635Z"
     },
     "chief-of-staff": {
       "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
