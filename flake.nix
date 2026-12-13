@@ -36,6 +36,10 @@
       url = "github:nikitabobko/homebrew-tap";
       flake = false;
     };
+    entropy = {
+      url = "github:ergohaven/homebrew-tap";
+      flake = false;
+    };
 
     pi.url = "github:earendil-works/pi/stable";
 

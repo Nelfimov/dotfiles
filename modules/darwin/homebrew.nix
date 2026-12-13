@@ -36,6 +36,7 @@
       "rubymine"
       "yandextelemost"
       "calibre"
+      "entropy"
     ];
     onActivation = {
       cleanup = "zap";

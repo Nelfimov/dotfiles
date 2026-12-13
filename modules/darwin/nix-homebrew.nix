@@ -14,6 +14,7 @@
       "buildpacks/homebrew-tap" = inputs.buildpack;
       "laishulu/homebrew-homebrew" = inputs.macism;
       "nikitabobko/homebrew-tap" = inputs.aerospace;
+      "ergohaven/homebrew-tap" = inputs.entropy;
     };
     enable = true;
     enableRosetta = true;
@@ -25,6 +26,7 @@
         "buildpacks/tap"
         "laishulu/homebrew"
         "nikitabobko/tap"
+        "ergohaven/tap"
       ];
     };
   };
