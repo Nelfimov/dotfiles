@@ -37,7 +37,6 @@ alias kge='kubectl get events --sort-by=".lastTimestamp"'
 alias kl='kubectl logs --timestamps=true'
 
 alias vdsina='ssh -NT -L 127.0.0.1:8888:127.0.0.1:8888 vdsina1_1'
-alias pi='pi --exclude-tools subagent'
 alias 'pi-proxy'='HTTPS_PROXY=http://127.0.0.1:8888 pi'
 
 gost() {
