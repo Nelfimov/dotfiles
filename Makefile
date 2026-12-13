@@ -18,8 +18,9 @@ update-nix:
 	sudo determinate-nixd upgrade
 
 clear:
-	nix-collect-garbage -d
-	mo
+	sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations 3d
+	sudo nix-store --gc
+	mo clean
 
 show:
 	nix-store --gc --print-dead

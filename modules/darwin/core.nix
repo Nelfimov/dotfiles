@@ -29,7 +29,7 @@
       trusted-substituters = "https://cache.nixos.org/";
     };
     determinateNixd = {
-      garbageCollector.strategy = "automatic";
+      garbageCollector.strategy = "disabled";
       builder.state = "enabled";
     };
   };
