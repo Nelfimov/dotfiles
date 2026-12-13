@@ -14,3 +14,6 @@
 --ignore=modules
 --ignore=.idea
 --ignore=amnezia_sites.json
+--ignore=scripts
+--ignore=packages
+--ignore=docs
