@@ -51,15 +51,15 @@
       "updatedAt": "2026-11-30T16:07:27.478Z"
     },
     "code-review": {
-      "commit": "58af1d77d729302e277e034758973e42561a63f8",
+      "commit": "295a2de07ad67c3a37665d2784377a030dcffac4",
       "installedAt": "2026-11-19T09:10:28.443Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "6d6cf9478ad19b95ad74071570d8298edc748fcc",
+      "skillFolderHash": "a9a6c457e738cf5761263878fb5a85c80b464b62",
       "skillPath": "skills/engineering/code-review/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-04T04:37:53.527Z"
+      "updatedAt": "2026-12-15T11:53:35.450Z"
     },
     "codebase-design": {
       "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
@@ -95,14 +95,14 @@
       "updatedAt": "2026-12-08T06:12:38.576Z"
     },
     "find-skills": {
-      "commit": "281623211e5a315d8c60dc08bf5cd911c1d8fd46",
+      "commit": "589a5553fa12fdb489a2b551c3a289f4db7ad4c4",
       "installedAt": "2026-11-19T09:10:36.435Z",
-      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
+      "skillFolderHash": "58cfe75d8ea41708ad2d4b8e8985e1c6358b3c68",
       "skillPath": "skills/find-skills/SKILL.md",
       "source": "vercel-labs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "updatedAt": "2026-11-30T16:07:27.792Z"
+      "updatedAt": "2026-12-15T11:53:35.499Z"
     },
     "git-guardrails-claude-code": {
       "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
@@ -159,15 +159,15 @@
       "updatedAt": "2026-12-08T06:12:39.360Z"
     },
     "implement": {
-      "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "commit": "295a2de07ad67c3a37665d2784377a030dcffac4",
       "installedAt": "2026-11-26T09:03:12.305Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "32be9fae74e687e927c5ed2c7ebe72e8ba40180b",
+      "skillFolderHash": "13f634ff0bde6f39cc7dc02bd775e9b685b70178",
       "skillPath": "skills/engineering/implement/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-08T06:12:39.958Z"
+      "updatedAt": "2026-12-15T11:53:35.459Z"
     },
     "implement-spec": {
       "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
@@ -181,15 +181,15 @@
       "updatedAt": "2026-12-08T06:12:40.610Z"
     },
     "improve-codebase-architecture": {
-      "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "commit": "295a2de07ad67c3a37665d2784377a030dcffac4",
       "installedAt": "2026-11-26T09:03:29.371Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "008e786d49ce1d7deac4d74ca3c39e95741d44a9",
+      "skillFolderHash": "613f044467ff738b3478f4bf1cdd876f34db7f74",
       "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-08T06:12:41.416Z"
+      "updatedAt": "2026-12-15T11:53:35.465Z"
     },
     "loop-me": {
       "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
@@ -318,15 +318,15 @@
       "updatedAt": "2026-12-13T07:13:27.007Z"
     },
     "teach": {
-      "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "commit": "295a2de07ad67c3a37665d2784377a030dcffac4",
       "installedAt": "2026-11-26T09:03:29.372Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "d4df5a54aa4c4d5f105c0822446896f296d23867",
+      "skillFolderHash": "7ae07617979cbb2ad1a90bc4668c2f4f60538e30",
       "skillPath": "skills/productivity/teach/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-08T06:12:44.123Z"
+      "updatedAt": "2026-12-15T11:53:35.492Z"
     },
     "to-questionnaire": {
       "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",

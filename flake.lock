@@ -293,11 +293,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1797226318,
-        "narHash": "sha256-jtZeJsmFgIdW3oG6PjZ/tZKQCeMVTejaQQvTqR/dhAw=",
+        "lastModified": 1797335002,
+        "narHash": "sha256-+7d7wvJcU8JXuxRzFSydkcaMGGxc4SS+CFdIZNlPL1M=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "87b8fc717bc4123ad023ea78af4a61a6db08f079",
+        "rev": "fd82ab353567bf98542d52e89bdaddbc266dd2b7",
         "type": "github"
       },
       "original": {
@@ -309,11 +309,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1797224189,
-        "narHash": "sha256-C7LWRfzeQ7FI/JuaQaxBgWuwRGbIE8BiUlv8NwNcGhg=",
+        "lastModified": 1797334171,
+        "narHash": "sha256-dNOgh6rGZftrxUsjmIhHKhGhhyLwNLBz1Teus8RTU9Q=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "193dbdbe498f9ed4ef1ac455a2b50873703da973",
+        "rev": "2a68d898ae4a91a68dc3aad4b3fd4100d1a91fdf",
         "type": "github"
       },
       "original": {
@@ -392,11 +392,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797128794,
-        "narHash": "sha256-amLPYDVKrfowdE02xQ+YUFSn2QRn4NUXAwZWQIaOyL4=",
+        "lastModified": 1797294600,
+        "narHash": "sha256-7KdsVYT/7OLM3q+UHeRBkc1SDps+5JZVy4s41kUjAI4=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "0f13334274c6c670d300fbe7d1fef7d806e43465",
+        "rev": "ae70586711ad0be3f5a17b542809c9bc190f207a",
         "type": "github"
       },
       "original": {
@@ -646,8 +646,7 @@
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs_6",
         "nixpkgsNixDirenv": "nixpkgsNixDirenv",
-        "pi": "pi",
-        "typewhisper": "typewhisper"
+        "pi": "pi"
       }
     },
     "systems": {
@@ -713,22 +712,6 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "type": "github"
-      }
-    },
-    "typewhisper": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794511939,
-        "narHash": "sha256-IPXuJoGrQlz8CB9RY+YR/m9AemppQ48zRBngt4X3WbU=",
-        "owner": "typewhisper",
-        "repo": "homebrew-tap",
-        "rev": "a6138654886acaf33553d0a2a565cf62b8e2fdaf",
-        "type": "github"
-      },
-      "original": {
-        "owner": "typewhisper",
-        "repo": "homebrew-tap",
         "type": "github"
       }
     }
