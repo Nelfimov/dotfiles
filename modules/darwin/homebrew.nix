@@ -37,6 +37,7 @@
       "yandextelemost"
       "calibre"
       "entropy"
+      "hex"
     ];
     onActivation = {
       cleanup = "zap";

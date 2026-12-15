@@ -274,6 +274,22 @@
         "url": "https://flakehub.com/f/cachix/git-hooks.nix/0.1.941"
       }
     },
+    "hex": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797310543,
+        "narHash": "sha256-GQh7JZD1BvGaxfJzfg9sl1ar5YKpKRV4xhVqQaqQ70A=",
+        "owner": "anomalyco",
+        "repo": "homebrew-tap",
+        "rev": "d75212279968281fe887cfab9603e1cb5933a049",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "homebrew-cask": {
       "flake": false,
       "locked": {
@@ -621,6 +637,7 @@
         "buildpack": "buildpack",
         "determinate": "determinate",
         "entropy": "entropy",
+        "hex": "hex",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
         "mac-app-util": "mac-app-util",
@@ -629,7 +646,8 @@
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs_6",
         "nixpkgsNixDirenv": "nixpkgsNixDirenv",
-        "pi": "pi"
+        "pi": "pi",
+        "typewhisper": "typewhisper"
       }
     },
     "systems": {
@@ -695,6 +713,22 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "typewhisper": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794511939,
+        "narHash": "sha256-IPXuJoGrQlz8CB9RY+YR/m9AemppQ48zRBngt4X3WbU=",
+        "owner": "typewhisper",
+        "repo": "homebrew-tap",
+        "rev": "a6138654886acaf33553d0a2a565cf62b8e2fdaf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "typewhisper",
+        "repo": "homebrew-tap",
         "type": "github"
       }
     }

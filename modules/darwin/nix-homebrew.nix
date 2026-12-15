@@ -15,6 +15,7 @@
       "laishulu/homebrew-homebrew" = inputs.macism;
       "nikitabobko/homebrew-tap" = inputs.aerospace;
       "ergohaven/homebrew-tap" = inputs.entropy;
+      "anomalyco/homebrew-tap" = inputs.hex;
     };
     enable = true;
     enableRosetta = true;
@@ -27,6 +28,7 @@
         "laishulu/homebrew"
         "nikitabobko/tap"
         "ergohaven/tap"
+        "anomalyco/tap"
       ];
     };
   };
