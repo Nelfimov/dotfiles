@@ -3,43 +3,28 @@ return {
   opts = {
     formatters_by_ft = {
       rust = { "rustfmt", lsp_format = "fallback", default_edition = "2024" },
-      liquid = { "prettier" },
+      liquid = {},
       rbs = { lsp_format = "prefer" },
     },
     formatters = {
       rustfmt = {
         prepend_args = { "--unstable-features" },
       },
-      prettier = {
-        ext_parsers = {
-          liquid = "html",
-        },
+      oxfmt = {
         args = function(self, ctx)
-          local check_cwd = require("conform.util").root_file({
-            ".prettierrc",
-            ".prettierrc.json",
-            ".prettier.yml",
-            ".prettierrc.yml",
-            ".prettier.yaml",
-            ".prettierrc.yaml",
-            ".prettierrc.json5",
-            ".prettierrc.js",
-            ".prettierrc.cjs",
-            ".prettierrc.mjs",
-            ".prettierrc.toml",
-            "prettier.config.js",
-            "prettier.config.cjs",
-            "prettier.config.mjs",
-          })
+          local has_config = require("conform.util").root_file({
+            ".oxfmtrc.json",
+            ".oxfmtrc.jsonc",
+            "oxfmt.config.ts",
+            "oxfmt.config.mts",
+          })(self, ctx) ~= nil
 
-          local has_cwd = check_cwd(self, ctx) ~= nil
-
-          if not has_cwd then
+          if not has_config then
             return {
               "--stdin-filepath",
               "$FILENAME",
               "--config",
-              "/Users/nelfimov/Documents/Dev/dotfiles/.config/nvim/config/.prettier.yaml",
+              "/Users/nelfimov/Documents/Dev/dotfiles/.config/nvim/config/.oxfmtrc.json",
             }
           end
 
