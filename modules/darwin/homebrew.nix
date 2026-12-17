@@ -38,6 +38,7 @@
       "calibre"
       "entropy"
       "hex"
+      "openmtp"
     ];
     onActivation = {
       cleanup = "zap";
