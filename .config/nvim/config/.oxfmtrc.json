@@ -1,0 +1,9 @@
+{
+  "singleQuote": true,
+  "semi": true,
+  "printWidth": 110,
+  "sortImports": false,
+  "insertFinalNewline": true,
+  "jsdoc": true,
+  "sortPackageJson": true
+}
