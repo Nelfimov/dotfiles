@@ -30,7 +30,7 @@
   ],
   "hideThinkingBlock": true,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.3"
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.71.4"
   },
   "radiusIntroShown": true
 }
