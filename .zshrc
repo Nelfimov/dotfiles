@@ -17,7 +17,6 @@ if [[ $- == *i* ]]; then
   if [[ -n "${LS_COLORS:-}" ]]; then
     zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
   fi
-  zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 
   if command -v zoxide >/dev/null 2>&1; then
     eval "$(zoxide init zsh --cmd z)"
@@ -41,13 +40,12 @@ if [[ $- == *i* ]]; then
     [[ -n "${DIRENV_FILE:-}" ]] && echo "%F{112}(direnv)%f "
   }
   COLOR_DEF=$'%f'
-  COLOR_USR=$'%F{243}'
   COLOR_DIR=$'%F{197}'
   COLOR_GIT=$'%F{39}'
   setopt PROMPT_SUBST
   # /Git highlighting
   NEWLINE=$'\n'
-  export PROMPT="%{$fg[yellow]%}%D{%f/%m} %D{%H:%M:%S} \$(direnv_shell_prompt)${COLOR_DIR}%~ ${COLOR_GIT}\$(parse_git_branch) ${COLOR_DEF}${NEWLINE}$ "
+  export PROMPT="%F{yellow}%D{%f/%m} %D{%H:%M:%S} \$(direnv_shell_prompt)${COLOR_DIR}%~ ${COLOR_GIT}\$(parse_git_branch) ${COLOR_DEF}${NEWLINE}$ "
 
   if command -v fzf >/dev/null 2>&1; then
     source <(fzf --zsh)
