@@ -16,6 +16,7 @@
       "nikitabobko/homebrew-tap" = inputs.aerospace;
       "ergohaven/homebrew-tap" = inputs.entropy;
       "anomalyco/homebrew-tap" = inputs.hex;
+      "jundot/homebrew-omlx" = inputs.omlx;
     };
     enable = true;
     enableRosetta = true;
@@ -29,6 +30,7 @@
         "nikitabobko/tap"
         "ergohaven/tap"
         "anomalyco/tap"
+        "jundot/omlx"
       ];
     };
   };

@@ -19,6 +19,15 @@
       "bitwarden-cli"
       "curl" # with QUIC
     ];
+    # Check the target Mac at activation, not the machine evaluating the flake.
+    extraConfig = ''
+      memory_bytes = `/usr/sbin/sysctl -n hw.memsize`
+      raise "Cannot determine installed RAM" unless $?.success?
+
+      if Integer(memory_bytes, 10) > 20 * 1024**3
+        brew "jundot/omlx/omlx", args: ["with-custom-kernel"], trusted: true
+      end
+    '';
     casks = [
       "docker-desktop"
       "figma"

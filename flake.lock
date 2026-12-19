@@ -611,6 +611,22 @@
         "type": "github"
       }
     },
+    "omlx": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797597893,
+        "narHash": "sha256-d3OS4jtBGZJgXeBwIwmFJHLFbhkpv6Ack6UYbBWJkcQ=",
+        "owner": "jundot",
+        "repo": "omlx",
+        "rev": "b9d2853e584f781cf2089014519ace6ea3a79328",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jundot",
+        "repo": "omlx",
+        "type": "github"
+      }
+    },
     "pi": {
       "inputs": {
         "nixpkgs": "nixpkgs_7",
@@ -646,6 +662,7 @@
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs_6",
         "nixpkgsNixDirenv": "nixpkgsNixDirenv",
+        "omlx": "omlx",
         "pi": "pi"
       }
     },
