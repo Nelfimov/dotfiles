@@ -10,8 +10,13 @@ import { pathToFileURL } from 'node:url';
 const exec = promisify(execFile);
 const limit = 25 * 1024 * 1024;
 
+function error(res, status, message) {
+  res.writeHead(status, { 'content-type': 'application/json' });
+  res.end(JSON.stringify({ error: { message, type: 'invalid_request_error' } }));
+}
+
 export function createAdapter(
-  run = async (...args) => (await exec('hex', args, { timeout: 300000, maxBuffer: 1024 * 1024 })).stdout,
+  run = async (...args) => (await exec('hex', args, { timeout: 300_000, maxBuffer: 1_024 * 1_024 })).stdout,
 ) {
   return http.createServer(async (req, res) => {
     const path = req.url.split('?')[0];
@@ -23,7 +28,6 @@ export function createAdapter(
       res.writeHead(status, { 'content-type': 'application/json' });
       res.end(JSON.stringify(data));
     };
-    const error = (status, message) => reply(status, { error: { message, type: 'invalid_request_error' } });
     const catalog = async () => {
       const data = JSON.parse(await run('model', 'list', '--json'));
       if (!Array.isArray(data.models)) throw new Error('Invalid catalog');
@@ -46,14 +50,14 @@ export function createAdapter(
           })),
         });
       }
-      if (req.method !== 'POST' || path !== '/v1/audio/transcriptions') return error(404, 'Not found');
+      if (req.method !== 'POST' || path !== '/v1/audio/transcriptions') return error(res, 404, 'Not found');
       if (!req.headers['content-type']?.toLowerCase().startsWith('multipart/form-data;'))
-        return error(400, 'Expected multipart/form-data');
+        return error(res, 400, 'Expected multipart/form-data');
       const chunks = [];
       let size = 0;
       for await (const chunk of req) {
         size += chunk.length;
-        if (size > limit) return error(413, 'Request exceeds 25 MiB');
+        if (size > limit) return error(res, 413, 'Request exceeds 25 MiB');
         chunks.push(chunk);
       }
       let form;
@@ -64,7 +68,7 @@ export function createAdapter(
           body: Buffer.concat(chunks),
         }).formData();
       } catch {
-        return error(400, 'Invalid multipart body');
+        return error(res, 400, 'Invalid multipart body');
       }
       const allowed = new Set(['file', 'model', 'language', 'context', 'response_format']);
       for (const [key, value] of form) {
@@ -73,7 +77,7 @@ export function createAdapter(
           (key !== 'file' && typeof value !== 'string') ||
           form.getAll(key).length !== 1
         )
-          return error(400, `Unsupported or repeated field: ${key}`);
+          return error(res, 400, `Unsupported or repeated field: ${key}`);
       }
       const file = form.get('file');
       const model = form.get('model');
@@ -85,17 +89,17 @@ export function createAdapter(
         (model !== null && !model) ||
         (language !== null && !/^[a-z]{2,3}$/.test(language))
       )
-        return error(400, 'A nonempty file and valid model and language are required');
-      if (!['json', 'text'].includes(format)) return error(400, 'Supported response formats: json, text');
+        return error(res, 400, 'A nonempty file and valid model and language are required');
+      if (!['json', 'text'].includes(format)) return error(res, 400, 'Supported response formats: json, text');
       const extension = extname(file.name).toLowerCase();
       if (
         !['.wav', '.m4a', '.mp4', '.mov', '.caf', '.aiff', '.aif', '.mp3', '.flac', '.ogg', '.webm'].includes(
           extension,
         )
       )
-        return error(400, 'Unsupported audio file extension');
+        return error(res, 400, 'Unsupported audio file extension');
       if (model && !(await catalog()).some((item) => item.id === model))
-        return error(400, 'Model is not installed');
+        return error(res, 400, 'Model is not installed');
       const dir = await mkdtemp(join(tmpdir(), 'hex-adapter-'));
       let text;
       try {
@@ -106,27 +110,18 @@ export function createAdapter(
         const args = ['transcribe', filePath, '--json'];
         if (model) args.push('--model', model);
         if (language) args.push('--language', language);
-        let output;
+        let data;
         try {
-          output = await run(...args);
+          data = JSON.parse(await run(...args));
         } catch (err) {
           // Hex reports silent recordings as an error with a dedicated code.
-          if (err.stdout) {
-            try {
-              if (JSON.parse(err.stdout).code === 'no-speech') {
-                if (format === 'text') {
-                  res.writeHead(200, {
-                    'content-type': 'text/plain; charset=utf-8',
-                  });
-                  return res.end('');
-                }
-                return reply(200, { text: '' });
-              }
-            } catch {}
-          }
-          throw err;
+          let code;
+          try {
+            code = JSON.parse(err.stdout).code;
+          } catch {}
+          if (code !== 'no-speech') throw err;
+          data = { status: 'transcript', text: '' };
         }
-        const data = JSON.parse(output);
         if (data.status !== 'transcript' || typeof data.text !== 'string')
           throw new Error('Invalid transcription');
         text = data.text;
@@ -140,7 +135,7 @@ export function createAdapter(
       return reply(200, { text });
     } catch (err) {
       console.error(`hex-adapter exception: ${err.name}`);
-      if (!res.headersSent) error(502, 'Hex unavailable or transcription failed');
+      if (!res.headersSent) error(res, 502, 'Hex unavailable or transcription failed');
       else res.destroy();
     }
   });
