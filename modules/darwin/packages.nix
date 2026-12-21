@@ -17,7 +17,6 @@
     gh
     graphviz
     gnupg
-    pinentry_mac
     nodejs
     cargo
     yarn
