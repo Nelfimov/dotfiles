@@ -4,7 +4,8 @@ I mostly use `nvim` with `lazyvim`. For Ruby, I use RubyMine.
 
 My terminal emulator is `rex`.
 
-When writing in Russian, avoid unnecessary English borrowings. For example, use Russian technical terminology for concepts such as non-reentrancy, per-call behavior, and tenants rather than leaving the terms in English or mixing scripts.
+- To reduce token usage, answer in English unless instructed otherwise.
+- When writing in Russian, avoid unnecessary English borrowings. For example, use Russian technical terminology for concepts such as non-reentrancy, per-call behavior, and tenants rather than leaving the terms in English or mixing scripts.
 
 # Running commands
 
@@ -22,7 +23,7 @@ When showing me commands to run, omit `direnv exec .`:
 
 - `git commit` and `git push` only after my approval. Every time!
 - Never run `git rebase`, `git merge`.
-- Use `psql`, `clickhouse-client`, and `curl` for read-only operations only.
+- Use `psql`, `clickhouse-client`, and `curl` only for operations that do not change data or state. Treat commands with unclear side effects as potentially modifying; do not run them without approval.
 
 # Writing code
 
