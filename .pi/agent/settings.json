@@ -4,6 +4,10 @@
   "defaultProvider": "local",
   "defaultModel": "auto",
   "defaultThinkingLevel": "medium",
+  "modelThinkingLevels": {
+    "omlx/Huihui-Qwen4-35B-A3B-abliterated-oQ3e-mtp": "low",
+    "omlx/Inkling-2-Mini-Uncensored-oQ4-mtp": "minimal"
+  },
   "packages": [
     "npm:@narumitw/pi-usage",
     "npm:pi-rex-adapter",
