@@ -95,14 +95,14 @@
       "updatedAt": "2026-12-08T06:12:38.576Z"
     },
     "find-skills": {
-      "commit": "589a5553fa12fdb489a2b551c3a289f4db7ad4c4",
+      "commit": "fbf1a44bbc4ba991ba6efdba08580f82dbbb8c75",
       "installedAt": "2026-11-19T09:10:36.435Z",
-      "skillFolderHash": "58cfe75d8ea41708ad2d4b8e8985e1c6358b3c68",
+      "skillFolderHash": "0608b9862f6392aae590a5c5fc936dd76c7206ad",
       "skillPath": "skills/find-skills/SKILL.md",
       "source": "vercel-labs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "updatedAt": "2026-12-15T11:53:35.499Z"
+      "updatedAt": "2026-12-21T04:50:02.269Z"
     },
     "git-guardrails-claude-code": {
       "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
@@ -266,15 +266,15 @@
       "updatedAt": "2026-11-30T16:07:27.600Z"
     },
     "setup-matt-pocock-skills": {
-      "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "installedAt": "2026-11-20T05:58:07.748Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "0b4c5caae7759a359178e2958ee89643864ab5c1",
+      "skillFolderHash": "6127a96e3b4cb8bdb3a5f088d3a549c20863c3e0",
       "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-17T04:57:41.981Z"
+      "updatedAt": "2026-12-19T16:18:34.832Z"
     },
     "setup-pre-commit": {
       "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
@@ -395,15 +395,15 @@
       "updatedAt": "2026-12-18T06:25:25.734Z"
     },
     "wizard": {
-      "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "installedAt": "2026-11-26T09:03:29.374Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "937925e7d23471881ab9cdd0c04cc61af9c36a4d",
+      "skillFolderHash": "911dd23e736b0e9446790281d29c69e4413c7113",
       "skillPath": "skills/engineering/wizard/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-08T06:12:45.794Z"
+      "updatedAt": "2026-12-19T16:18:34.866Z"
     },
     "writing-beats": {
       "commit": "adadb05629fd2a12717e1db6b4aa698116b6c3c9",
