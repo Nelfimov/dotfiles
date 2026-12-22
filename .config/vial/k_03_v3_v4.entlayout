@@ -2,7 +2,7 @@
   "format": "entropy.layout",
   "version": 7,
   "created_by": "Entropy",
-  "created_at": "2026-08-29T17:18:39.984516+03:00",
+  "created_at": "2026-12-13T12:08:09.777262+03:00",
   "keyboard": {
     "name": "K:03 v3/v4",
     "firmware": "Vial",
@@ -15,6 +15,14 @@
     "cols": 6
   },
   "data": {
+    "rgb": {
+      "kind": "qmk_rgblight",
+      "effect": 1,
+      "brightness": 150,
+      "speed": 0,
+      "hue": 0,
+      "saturation": 0
+    },
     "source_layout": {
       "keys": [
         {
@@ -1008,259 +1016,259 @@
         {
           "index": 8,
           "name": "LG_TOGGLE",
-          "label": "RuEn\nToggle",
+          "label": "Universal\nToggle",
           "title": "Toggle language"
         },
         {
           "index": 9,
           "name": "LG_SYNC",
-          "label": "RuEn\nSync",
+          "label": "Universal\nSync",
           "title": "Sync language"
         },
         {
           "index": 10,
           "name": "LG_SET_EN",
-          "label": "RuEn\nEn",
+          "label": "Universal\nEN",
           "title": "Set English language"
         },
         {
           "index": 11,
           "name": "LG_SET_RU",
-          "label": "RuEn\nRu",
+          "label": "Universal\nRU",
           "title": "Toggle Russian language"
         },
         {
           "index": 12,
           "name": "LG_SET_M0",
-          "label": "RuEn\nM0",
+          "label": "Universal\nM0",
           "title": "Set toggle language to Macro 0"
         },
         {
           "index": 13,
           "name": "LG_SET_M1M2",
-          "label": "RuEn\nM1M2",
+          "label": "Universal\nM1M2",
           "title": "Set toggle language to Macro 1 for English layout and Macro 2 for Russian layout"
         },
         {
           "index": 14,
           "name": "LG_SET_DFLT",
-          "label": "RuEn\nDflt",
+          "label": "Universal\nDflt",
           "title": "Set toggle language to default (Win+Space for PC and Ctrl+Space for Mac)"
         },
         {
           "index": 15,
           "name": "LG_DOT",
-          "label": "RuEn\n.",
+          "label": "Universal\n.",
           "title": "Send ."
         },
         {
           "index": 16,
           "name": "LG_COMMA",
-          "label": "RuEn\n,",
+          "label": "Universal\n,",
           "title": "Send ,"
         },
         {
           "index": 17,
           "name": "LG_SCLN",
-          "label": "RuEn\n;",
+          "label": "Universal\n;",
           "title": "Send ;"
         },
         {
           "index": 18,
           "name": "LG_COLON",
-          "label": "RuEn\n:",
+          "label": "Universal\n:",
           "title": "Send :"
         },
         {
           "index": 19,
           "name": "LG_DQUO",
-          "label": "RuEn\n\"",
+          "label": "Universal\n\"",
           "title": "Send \""
         },
         {
           "index": 20,
           "name": "LG_QUES",
-          "label": "RuEn\n?",
+          "label": "Universal\n?",
           "title": "Send ?"
         },
         {
           "index": 21,
           "name": "LG_SLASH",
-          "label": "RuEn\n/",
+          "label": "Universal\n/",
           "title": "Send /"
         },
         {
           "index": 22,
           "name": "LG_LBR",
-          "label": "RuEn\n[",
+          "label": "Universal\n[",
           "title": "Send ["
         },
         {
           "index": 23,
           "name": "LG_RBR",
-          "label": "RuEn\n]",
+          "label": "Universal\n]",
           "title": "Send ]"
         },
         {
           "index": 24,
           "name": "LG_LCBR",
-          "label": "RuEn\n{",
+          "label": "Universal\n{",
           "title": "Send {"
         },
         {
           "index": 25,
           "name": "LG_RCBR",
-          "label": "RuEn\n}",
+          "label": "Universal\n}",
           "title": "Send}"
         },
         {
           "index": 26,
           "name": "LG_LT",
-          "label": "RuEn\n<",
+          "label": "Universal\n<",
           "title": "Send <"
         },
         {
           "index": 27,
           "name": "LG_GT",
-          "label": "RuEn\n>",
+          "label": "Universal\n>",
           "title": "Send >"
         },
         {
           "index": 28,
           "name": "LG_GRAVE",
-          "label": "RuEn\n`",
+          "label": "Universal\n`",
           "title": "Send `"
         },
         {
           "index": 29,
           "name": "LG_TILD",
-          "label": "RuEn\n~",
+          "label": "Universal\n~",
           "title": "Send ~"
         },
         {
           "index": 30,
           "name": "LG_AT",
-          "label": "RuEn\n@",
+          "label": "Universal\n@",
           "title": "Send @"
         },
         {
           "index": 31,
           "name": "LG_HASH",
-          "label": "RuEn\n#",
+          "label": "Universal\n#",
           "title": "Send #"
         },
         {
           "index": 32,
           "name": "LG_DLR",
-          "label": "RuEn\n$",
+          "label": "Universal\n$",
           "title": "Send $"
         },
         {
           "index": 33,
           "name": "LG_CIRC",
-          "label": "RuEn\n^",
+          "label": "Universal\n^",
           "title": "Send ^"
         },
         {
           "index": 34,
           "name": "LG_AMPR",
-          "label": "RuEn\n&",
+          "label": "Universal\n&",
           "title": "Send &"
         },
         {
           "index": 35,
           "name": "LG_PIPE",
-          "label": "RuEn\n|",
+          "label": "Universal\n|",
           "title": "Send |"
         },
         {
           "index": 36,
           "name": "LG_QUOTE",
-          "label": "RuEn\n'",
+          "label": "Universal\n'",
           "title": "Send '"
         },
         {
           "index": 37,
           "name": "LG_NUM",
-          "label": "RuEn\n№",
+          "label": "Universal\n№",
           "title": "Send №"
         },
         {
           "index": 38,
           "name": "LG_WORD",
-          "label": "RuEn\nword",
+          "label": "Universal\nword",
           "title": "Temporary turn on English layout and back to Russian layout on word's end"
         },
         {
           "index": 39,
           "name": "LG_MOD",
-          "label": "RuEn\nTg/Mod",
+          "label": "Universal\nTg/Mod",
           "title": "Toggle layout on press and release"
         },
         {
           "index": 40,
           "name": "LG_STORE",
-          "label": "RuEn\nStore",
+          "label": "Universal\nStore",
           "title": "Store current layout (useful for macros)"
         },
         {
           "index": 41,
           "name": "LG_REVERT",
-          "label": "RuEn\nRevert",
+          "label": "Universal\nRevert",
           "title": "Revert to stored layout (useful for macros)"
         },
         {
           "index": 42,
           "name": "LG_PERC",
-          "label": "RuEn\n%",
+          "label": "Universal\n%",
           "title": "Send % (differs on MacOS layout)"
         },
         {
           "index": 43,
           "name": "LG_TG_MAC",
-          "label": "RuEn\nMac Tg",
+          "label": "Universal\nmacOS",
           "title": "Toggle to use MacOS layout for Russian instead of PC layout"
         },
         {
           "index": 44,
           "name": "LG_RU_BE",
-          "label": "RuEn\nБ",
+          "label": "Universal\nб",
           "title": "Send Б"
         },
         {
           "index": 45,
           "name": "LG_RU_YU",
-          "label": "RuEn\nЮ",
+          "label": "Universal\nю",
           "title": "Send Ю"
         },
         {
           "index": 46,
           "name": "LG_RU_ZHE",
-          "label": "RuEn\nЖ",
+          "label": "Universal\nж",
           "title": "Send Ж"
         },
         {
           "index": 47,
           "name": "LG_RU_E",
-          "label": "RuEn\nЭ",
+          "label": "Universal\nэ",
           "title": "Send Э"
         },
         {
           "index": 48,
           "name": "LG_RU_KHA",
-          "label": "RuEn\nХ",
+          "label": "Universal\nх",
           "title": "Send Х"
         },
         {
           "index": 49,
           "name": "LG_RU_HRD_SGN",
-          "label": "RuEn\nЪ",
+          "label": "Universal\nъ",
           "title": "Send Ъ"
         },
         {
           "index": 50,
           "name": "LG_RU_YO",
-          "label": "RuEn\nЁ",
+          "label": "Universal\nё",
           "title": "Send Ё"
         },
         {
@@ -1480,7 +1488,7 @@
         32282,
         46,
         32283,
-        53,
+        32284,
         1,
         49,
         31770,
@@ -2571,6 +2579,10 @@
       false,
       false
     ],
+    "layout_element_visibility": {
+      "hidden_keys": [],
+      "hidden_encoders": []
+    },
     "layout_options": 4052,
     "layer_names": [
       "BASE",
@@ -3409,9 +3421,7 @@
           "tapping_term": 200
         }
       ],
-      "names": [
-        ""
-      ]
+      "names": []
     },
     "key_overrides": {
       "entries": [
