@@ -20,11 +20,11 @@
       "curl" # with QUIC
     ];
     # Check the target Mac at activation, not the machine evaluating the flake.
+    # Same runtime hostname guard as the hex-openai agent: oMLX only on the
+    # Mac Studio.
     extraConfig = ''
-      memory_bytes = `/usr/sbin/sysctl -n hw.memsize`
-      raise "Cannot determine installed RAM" unless $?.success?
-
-      if Integer(memory_bytes, 10) > 20 * 1024**3
+      host_name = `/usr/sbin/scutil --get HostName 2>/dev/null`.strip
+      if host_name == "Nikitas-Mac-Studio.local"
         brew "jundot/omlx/omlx", args: ["with-custom-kernel"], trusted: true
       end
     '';
