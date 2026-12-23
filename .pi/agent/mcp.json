@@ -3,11 +3,10 @@
   "mcpServers": {
     "safari": {
       "command": "/usr/bin/safaridriver",
-      "args": [
-        "--mcp"
-      ]
+      "args": ["--mcp"]
     },
     "chrome": {
+      "enabled": false,
       "command": "npx",
       "args": [
         "-y",
