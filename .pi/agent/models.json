@@ -12,21 +12,27 @@
           "thinkingLevelMap": {
             "off": "off",
             "minimal": null,
+            "low": "low",
             "medium": null,
+            "high": "high",
             "xhigh": "xhigh"
           },
           "input": ["text", "image"],
-          "contextWindow": 64000
+          "contextWindow": 131072
         },
         {
-          "id": "Inkling-2-Mini-Uncensored-oQ4-mtp",
+          "id": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-abliterated",
           "reasoning": true,
           "thinkingLevelMap": {
-            "off": "none",
+            "off": "off",
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
             "xhigh": "xhigh"
           },
           "input": ["text", "image"],
-          "contextWindow": 64000
+          "contextWindow": 131072
         }
       ]
     }
