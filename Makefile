@@ -8,11 +8,13 @@ apply:
 	npx skills experimental_install
 
 update:
-	node scripts/update-chromium-gost.mjs
-	nix flake update
-	sudo darwin-rebuild switch --flake .#mac
-	npx skills update -gy
-	pi update --extensions
+	@status=0; \
+	node scripts/update-chromium-gost.mjs || status=1; \
+	nix flake update || status=1; \
+	sudo darwin-rebuild switch --flake .#mac || status=1; \
+	npx skills update -gy || status=1; \
+	pi update --extensions || status=1; \
+	exit $$status
 
 update-nix:
 	sudo determinate-nixd upgrade
