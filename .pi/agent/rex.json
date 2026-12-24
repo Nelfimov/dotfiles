@@ -1,4 +1,5 @@
 {
   "language": "en",
-  "panesPerTab": 4
+  "panesPerTab": 4,
+  "subagentNotifications": false
 }
