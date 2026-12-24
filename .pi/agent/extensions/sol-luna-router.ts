@@ -16,7 +16,6 @@ async function chooseModel(request: ModelRouteRequest, ctx: ExtensionContext) {
   signal?.throwIfAborted();
   const fallback = {
     id: TERRA,
-    thinkingLevel: 'low' as const,
     reason: 'запасной вариант: Jev недоступен или не уверен',
   };
   const sticky = request.failed ?? request.previous;
@@ -31,9 +30,9 @@ async function chooseModel(request: ModelRouteRequest, ctx: ExtensionContext) {
         (Array.isArray(last.content) &&
           last.content.some((block) => block.type === 'text' && [HANDOFF, REVIEW].includes(block.text))))
     )
-      return { id: SOL, thinkingLevel: 'medium' as const };
+      return { id: SOL };
     if (sticky?.model.provider === CODEX && [TERRA, LUNA, SOL].includes(sticky.model.id)) {
-      return { id: sticky.model.id, thinkingLevel: sticky.thinkingLevel ?? ('low' as const) };
+      return { id: sticky.model.id };
     }
   }
   if (request.reason !== 'user') return fallback;
@@ -69,27 +68,16 @@ async function chooseModel(request: ModelRouteRequest, ctx: ExtensionContext) {
               sol: 'Complex or unclear diagnosis, architectural trade-offs, substantial review, follow-ups relying on missing conversation, or high-impact security, authorization, money, migration or production decisions.',
             },
           },
-          reasoning: {
-            type: 'choice',
-            instructions: 'Select the minimum sufficient reasoning effort for the task in prompt.',
-            criteria: {
-              low: 'Clear execution path with little ambiguity.',
-              medium: 'Requires analysis, planning or judgment.',
-            },
-          },
         },
       },
       { signal: signal ? AbortSignal.any([signal, deadline]) : deadline, maxRetries: 0 },
     );
     const route = result.answers?.route;
-    const reasoning = result.answers?.reasoning;
     const jevTokens = result.usage?.totalTokens;
     const jevUsage =
       typeof jevTokens === 'number' && Number.isFinite(jevTokens) ? `, Jev выбор ${jevTokens} токенов` : '';
     const ids: Record<string, string> = { luna: LUNA, terra: TERRA, sol: SOL };
     const modelProbability = route?.type === 'choice' ? route.probabilities?.[route.choice] : undefined;
-    const effortProbability =
-      reasoning?.type === 'choice' ? reasoning.probabilities?.[reasoning.choice] : undefined;
     if (deadline.aborted) fallback.reason = 'запасной вариант: время ожидания Jev истекло';
     else if (result.stopReason !== 'stop') fallback.reason = 'запасной вариант: ошибка Jev';
     else if (
@@ -101,25 +89,9 @@ async function chooseModel(request: ModelRouteRequest, ctx: ExtensionContext) {
       modelProbability <= 1
     ) {
       const modelInfo = `${route.choice} ${Math.floor(modelProbability * 100)}%`;
-      const validEffort =
-        reasoning?.type === 'choice' &&
-        (reasoning.choice === 'low' || reasoning.choice === 'medium') &&
-        typeof effortProbability === 'number' &&
-        Number.isFinite(effortProbability) &&
-        effortProbability >= 0 &&
-        effortProbability <= 1;
-      const effort =
-        validEffort && reasoning.choice === 'medium' && effortProbability >= 0.75 ? 'medium' : 'low';
-      const effortInfo = validEffort
-        ? `${reasoning.choice} ${Math.floor(effortProbability * 100)}%${reasoning.choice === 'medium' && effort === 'low' ? ' → low (порог 75%)' : ''}`
-        : 'уровень: low (нет ответа Jev)';
       if (modelProbability >= 0.75)
-        return {
-          id: ids[route.choice],
-          thinkingLevel: effort,
-          reason: `Jev: ${modelInfo}, ${effortInfo}${jevUsage}`,
-        };
-      fallback.reason = `запасной вариант: Jev ${modelInfo}, порог модели 75%; ${effortInfo}${jevUsage}`;
+        return { id: ids[route.choice], reason: `Jev: ${modelInfo}${jevUsage}` };
+      fallback.reason = `запасной вариант: Jev ${modelInfo}, порог модели 75%${jevUsage}`;
     }
   } catch {
     // Classification failure must not stop generation.
@@ -250,6 +222,7 @@ export default function (pi: ExtensionAPI) {
     provider: 'local',
     id: 'auto',
     name: 'Auto (Luna / Terra / Sol)',
+    thinkingLevels: ['off', 'low', 'medium', 'high'],
     contextWindow: 272_000,
     maxTokens: 128_000,
     async route(request, ctx) {
@@ -260,10 +233,14 @@ export default function (pi: ExtensionAPI) {
         routeReason =
           model.id === choice.id ? (choice.reason ?? 'запасной вариант') : 'выбранная модель недоступна';
         pi.appendEntry('router-report', {
-          text: `Маршрут: ${model.id} ${model.id === choice.id ? choice.thinkingLevel : 'low'} · ${routeReason}`,
+          text: `Маршрут: ${model.id} · ${routeReason}`,
         });
       }
-      return { model, thinkingLevel: model.id === choice.id ? choice.thinkingLevel : 'low' };
+      const sticky = request.failed ?? request.previous;
+      const thinkingLevel = request.reason === 'continuation' || request.reason === 'retry'
+        ? sticky?.thinkingLevel ?? request.thinkingLevel
+        : request.thinkingLevel;
+      return { model, thinkingLevel };
     },
   });
 

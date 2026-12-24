@@ -9,8 +9,24 @@ const CRITERIA = {
   high: 'Complex or unclear diagnosis, architectural trade-offs, or high-impact decisions.',
 };
 
+const ORDER = ['off', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'];
+
 function report(pi: ExtensionAPI, text: string) {
   pi.appendEntry('thinking-report', { text });
+}
+
+// Mirrors Pi's getSupportedThinkingLevels: null hides a level, xhigh and max need an explicit value.
+function nearestLevel(model: ExtensionContext['model'], choice: string) {
+  const map = model?.thinkingLevelMap;
+  const index = ORDER.indexOf(choice);
+  let best: string | undefined;
+  for (const level of ORDER) {
+    const mapped = map?.[level];
+    if (mapped === null || (level === 'xhigh' || level === 'max') && mapped === undefined) continue;
+    // Ties resolve to the higher level: when a level is hidden, ask for more thinking.
+    if (best === undefined || ORDER.indexOf(level) - index <= index - ORDER.indexOf(best)) best = level;
+  }
+  return best;
 }
 
 function lastReply(ctx: ExtensionContext) {
@@ -88,11 +104,18 @@ export default function (pi: ExtensionAPI) {
           pi,
           `Уровень: ${current} · Jev ${answer.choice} ${Math.floor(probability * 100)}%, порог 75%${usage}`,
         );
-      if (model.thinkingLevelMap?.[answer.choice] === null)
-        return report(pi, `Уровень: ${current} · ${answer.choice} не поддерживается моделью${usage}`);
-      if (answer.choice === current) return report(pi, `Уровень: ${current} · Jev подтвердил${usage}`);
-      pi.setThinkingLevel(answer.choice);
-      report(pi, `Уровень: ${current} → ${answer.choice} · Jev ${Math.floor(probability * 100)}%${usage}`);
+      const level = nearestLevel(model, answer.choice);
+      if (!level) return report(pi, `Уровень: ${current} · ${answer.choice} не поддерживается моделью${usage}`);
+      const clamped = level === answer.choice ? '' : ` · ближайший доступный ${level}`;
+      if (level === current)
+        return report(
+          pi,
+          clamped
+            ? `Уровень: ${current} · Jev ${answer.choice} ${Math.floor(probability * 100)}%${clamped}${usage}`
+            : `Уровень: ${current} · Jev подтвердил${usage}`,
+        );
+      pi.setThinkingLevel(level);
+      report(pi, `Уровень: ${current} → ${level}${clamped} · Jev ${Math.floor(probability * 100)}%${usage}`);
     } catch {
       // Classification failure must not stop generation.
       report(pi, `Уровень: ${current} · ошибка Jev`);

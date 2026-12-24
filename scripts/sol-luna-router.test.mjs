@@ -16,33 +16,28 @@ async function notice(result, available = true, text = 'Статус: не за�
   return { action, message: messages[0] };
 }
 
-test('routes model and reasoning together, falling back to Terra low on uncertainty', async () => {
+test('routes models independently of the selected thinking level', async () => {
   let router;
   register({ registerEntryRenderer() {}, appendEntry() {}, registerVirtualModel: (value) => { router = value; }, on() {}, events: { on() {} } });
-  const request = { reason: 'user', messages: [{ role: 'user', content: 'Реализуй метод.' }] };
+  const request = { reason: 'user', thinkingLevel: 'high', messages: [{ role: 'user', content: 'Реализуй метод.' }] };
+  assert.deepEqual(router.thinkingLevels, ['off', 'low', 'medium', 'high']);
   const ctx = { modelRegistry: { find: (provider, id) => ({ provider, id }), findOfType: () => ({}) } };
   const choice = (value, probability) => ({ type: 'choice', choice: value, probabilities: { [value]: probability } });
-  for (const [model, reasoning, id, effort] of [
-    ['luna', 'low', 'gpt-6-luna', 'low'], ['luna', 'medium', 'gpt-6-luna', 'medium'],
-    ['terra', 'low', 'gpt-6.1-terra', 'low'], ['terra', 'medium', 'gpt-6.1-terra', 'medium'],
-    ['sol', 'low', 'gpt-6.2-sol', 'low'], ['sol', 'medium', 'gpt-6.2-sol', 'medium'],
+  for (const [model, id] of [
+    ['luna', 'gpt-6-luna'], ['terra', 'gpt-6.1-terra'], ['sol', 'gpt-6.2-sol'],
   ]) {
-    ctx.modelRegistry.classify = async () => ({ stopReason: 'stop', answers: { route: choice(model, 0.9), reasoning: choice(reasoning, 0.9) } });
+    ctx.modelRegistry.classify = async (_jev, input) => {
+      assert.deepEqual(Object.keys(input.questions), ['route']);
+      return { stopReason: 'stop', answers: { route: choice(model, 0.9) } };
+    };
     const result = await router.route(request, ctx);
     assert.equal(result.model.id, id);
-    assert.equal(result.thinkingLevel, effort);
+    assert.equal(result.thinkingLevel, 'high');
     assert.deepEqual(await router.route({ ...request, reason: 'continuation', previous: result }, ctx), result);
     assert.deepEqual(await router.route({ ...request, reason: 'retry', failed: result }, ctx), result);
   }
-  for (const [result, id, effort] of [
-    [{ stopReason: 'stop', answers: { route: choice('sol', 0.75), reasoning: choice('medium', 0.75) } }, 'gpt-6.2-sol', 'medium'],
-    [{ stopReason: 'stop', answers: { route: choice('sol', 0.76), reasoning: choice('medium', 0.56) } }, 'gpt-6.2-sol', 'low'],
-    [{ stopReason: 'stop', answers: { route: choice('sol', 0.99), reasoning: choice('medium', 0.749) } }, 'gpt-6.2-sol', 'low'],
-    [{ stopReason: 'stop', answers: { route: choice('sol', 0.99) } }, 'gpt-6.2-sol', 'low'],
-  ]) {
-    ctx.modelRegistry.classify = async () => result;
-    assert.deepEqual(await router.route(request, ctx), { model: { provider: 'openai-codex', id }, thinkingLevel: effort });
-  }
+  ctx.modelRegistry.classify = async () => ({ stopReason: 'stop', answers: { route: choice('sol', 0.75) } });
+  assert.deepEqual(await router.route(request, ctx), { model: { provider: 'openai-codex', id: 'gpt-6.2-sol' }, thinkingLevel: 'high' });
   for (const result of [
     { stopReason: 'stop', answers: { route: choice('sol', 0.749), reasoning: choice('medium', 0.99) } },
     { stopReason: 'stop', answers: { route: choice('sol', 1.1), reasoning: choice('medium', 0.99) } },
@@ -50,7 +45,7 @@ test('routes model and reasoning together, falling back to Terra low on uncertai
     new Error('offline'),
   ]) {
     ctx.modelRegistry.classify = async () => { if (result instanceof Error) throw result; return result; };
-    assert.deepEqual(await router.route(request, ctx), { model: { provider: 'openai-codex', id: 'gpt-6.1-terra' }, thinkingLevel: 'low' });
+    assert.deepEqual(await router.route(request, ctx), { model: { provider: 'openai-codex', id: 'gpt-6.1-terra' }, thinkingLevel: 'high' });
   }
 });
 
@@ -65,7 +60,7 @@ test('shows Jev choices before dispatch, including fallback reason', async () =>
     } }),
   } };
   await router.route({ reason: 'user', messages: [{ role: 'user', content: 'Тест' }] }, ctx);
-  assert.match(entry.text, /gpt-6.2-sol low.*sol 76%.*medium 56%.*low/);
+  assert.match(entry.text, /gpt-6.2-sol.*sol 76%/);
 });
 
 test('reports model, classification and total token usage once the request settles', async () => {
@@ -81,7 +76,7 @@ test('reports model, classification and total token usage once the request settl
       classify: async () => ({ stopReason: 'stop', answers: { route: choice('luna'), reasoning: choice('low') } }) } };
   await router.route({ reason: 'user', messages: [{ role: 'user', content: 'Тест' }] }, ctx);
   handlers.agent_settled({ aborted: false }, ctx);
-  assert.match(entries[0].data.text, /gpt-6-luna low.*luna 90%/);
+  assert.match(entries[0].data.text, /gpt-6-luna.*luna 90%/);
   assert.match(entries.at(-1).data.text, /gpt-6-luna low.*luna 90%.*вход 20, кэш 14, выход 6/);
 });
 
@@ -151,7 +146,7 @@ test('a confident handoff continues on Sol and a completed answer stays silent',
   const request = { reason: 'continuation', messages: [{ role: 'user', content: handoff.entries.at(-1).content }],
     previous: { model: { provider: 'openai-codex', id: 'gpt-6.1-terra' }, thinkingLevel: 'low' } };
   const selected = await router.route(request, ctx);
-  assert.deepEqual(selected, { model: { provider: 'openai-codex', id: 'gpt-6.2-sol' }, thinkingLevel: 'medium' });
+  assert.deepEqual(selected, { model: { provider: 'openai-codex', id: 'gpt-6.2-sol' }, thinkingLevel: 'low' });
   assert.deepEqual(await router.route({ ...request, previous: selected }, ctx), selected);
   assert.deepEqual(await notice(result('done')), { action: undefined, message: undefined });
 });
