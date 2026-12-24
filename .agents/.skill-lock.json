@@ -84,15 +84,15 @@
       "updatedAt": "2026-11-30T16:07:27.130Z"
     },
     "domain-modeling": {
-      "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
       "installedAt": "2026-11-19T09:10:28.445Z",
       "pluginName": "mattpocock-skills",
-      "skillFolderHash": "6e2e1a485c9806f700102f7da1a5b0fa8a851dda",
+      "skillFolderHash": "90d03a77a5adb39531a69455cbf1f9bf7ef4fcd1",
       "skillPath": "skills/engineering/domain-modeling/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "updatedAt": "2026-12-08T06:12:38.576Z"
+      "updatedAt": "2026-12-24T04:58:59.214Z"
     },
     "find-skills": {
       "commit": "d466dd73a430742e69b57acca1e97a91f72bf5a3",
