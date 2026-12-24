@@ -1,5 +1,10 @@
 { user, ... }:
 {
+  system.activationScripts.postActivation.text = ''
+    mkdir -p /Library/Preferences/FeatureFlags/Domain
+    /usr/bin/defaults write /Library/Preferences/FeatureFlags/Domain/UIKit redesigned_text_cursor -dict-add Enabled -bool false
+  '';
+
   system.defaults = {
     dock = {
       autohide = true;
