@@ -7,22 +7,13 @@
       "apiKey": "$OMLX_API_KEY",
       "models": [
         {
-          "id": "Huihui-Qwen4-35B-A3B-abliterated-oQ3e-mtp",
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "off": "off",
-            "minimal": null,
-            "low": "low",
-            "medium": null,
-            "high": "high",
-            "xhigh": "xhigh"
-          },
-          "input": ["text", "image"],
-          "contextWindow": 131072
-        },
-        {
           "id": "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-abliterated",
           "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 131072,
           "thinkingLevelMap": {
             "off": "off",
             "minimal": null,
@@ -30,9 +21,7 @@
             "medium": null,
             "high": "high",
             "xhigh": "xhigh"
-          },
-          "input": ["text", "image"],
-          "contextWindow": 131072
+          }
         }
       ]
     }
