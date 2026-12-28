@@ -5,7 +5,6 @@
   "defaultModel": "auto",
   "defaultThinkingLevel": "medium",
   "modelThinkingLevels": {
-    "omlx/Huihui-Qwen4-35B-A3B-abliterated-oQ3e-mtp": "low",
     "omlx/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-abliterated": "low"
   },
   "packages": [
