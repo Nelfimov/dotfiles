@@ -147,11 +147,11 @@
     "entropy": {
       "flake": false,
       "locked": {
-        "lastModified": 1798026879,
-        "narHash": "sha256-RXEhcmuVQjkPuss+CMmr5u16DjzZOs9Ydj1rNU9ZBV8=",
+        "lastModified": 1798553413,
+        "narHash": "sha256-o3LqAPK3GumvXQTnm/DJLB28D8+HrLSNzodBqVDbgKg=",
         "owner": "ergohaven",
         "repo": "homebrew-tap",
-        "rev": "fd31f75cbeac520864f3ad1493608393cd5b8508",
+        "rev": "669a531e4aea758fa1fb2e2d255cfccddbd39a4e",
         "type": "github"
       },
       "original": {
@@ -277,11 +277,11 @@
     "hex": {
       "flake": false,
       "locked": {
-        "lastModified": 1798150878,
-        "narHash": "sha256-aMnxUel3vSFESXTYDUvK5Okw+dFr6u5b1wQ3q2nRQDc=",
+        "lastModified": 1798533773,
+        "narHash": "sha256-bWqwW89WO+0pw88/7NVMNej0nERIajVdLMId8Dza0Oo=",
         "owner": "anomalyco",
         "repo": "homebrew-tap",
-        "rev": "834b918f6b74909ab98d18562d5dec1d2b0758a0",
+        "rev": "b7c65077bd76d8fa0318d3cf05501864c39967a9",
         "type": "github"
       },
       "original": {
@@ -293,11 +293,11 @@
     "homebrew-cask": {
       "flake": false,
       "locked": {
-        "lastModified": 1798174472,
-        "narHash": "sha256-MVXZNW8lMje1Ace0aBS/7se4RyB9lpo4EE6zCPW7aHg=",
+        "lastModified": 1798554688,
+        "narHash": "sha256-7j+jFcHWNb56FkOene1X8LsXbRIIsvc5TAftWCyqxyM=",
         "owner": "homebrew",
         "repo": "homebrew-cask",
-        "rev": "0418597c840a54ff5825bf0ff1e3ab9c5a65fef2",
+        "rev": "47ce731e89aa6fc9c78258bfe7995d3c2556dd8b",
         "type": "github"
       },
       "original": {
@@ -309,11 +309,11 @@
     "homebrew-core": {
       "flake": false,
       "locked": {
-        "lastModified": 1798161187,
-        "narHash": "sha256-KLAyxdQ//SaPLFwUfLaiSu/9gPPnkNnXbkx1s2Mo9FU=",
+        "lastModified": 1798552892,
+        "narHash": "sha256-BxVL8D8eUZJiS5k4KpGlTOGdrPiflkb9cdqM73uZzAQ=",
         "owner": "homebrew",
         "repo": "homebrew-core",
-        "rev": "86573f75e6564a2829df50bf49185330447a81dc",
+        "rev": "c563d620403e51d39bbbe55d4804fe2cc0cb61eb",
         "type": "github"
       },
       "original": {
@@ -392,11 +392,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798120042,
-        "narHash": "sha256-OF24AGNBAzo46raRPbYagAlIXutoG8zq9kwn0zvukt0=",
+        "lastModified": 1798434492,
+        "narHash": "sha256-A9vMSKKByiVxMSOTF5G2j41/QRfhVa3Vaa6WtvkOmMc=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "01dde221faa09bec1d8a34520c7dfba645eacb13",
+        "rev": "2f904fcb274fc2a2e3b297779c995e099ec3375e",
         "type": "github"
       },
       "original": {
@@ -581,11 +581,11 @@
     },
     "nixpkgs_6": {
       "locked": {
-        "lastModified": 1797493581,
-        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
+        "lastModified": 1798263493,
+        "narHash": "sha256-Xzd94Vb2UCVgPn2bCJ3LAsga+oRiIb8/d8sUdNqcZNY=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
+        "rev": "dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0",
         "type": "github"
       },
       "original": {
@@ -614,11 +614,11 @@
     "omlx": {
       "flake": false,
       "locked": {
-        "lastModified": 1798041833,
-        "narHash": "sha256-BbXXNuSHFMMdmU8nT9+ROV+0H3lauis2+/uNuylPDS4=",
+        "lastModified": 1798533528,
+        "narHash": "sha256-jUdCHix+bBoRiAVjd1WgD2yVBgu+OxyQs07Qc10AgpU=",
         "owner": "jundot",
         "repo": "omlx",
-        "rev": "dca25f1d6b5a893ea03c25af6f0dd971508b0a38",
+        "rev": "c8a0164ccbeeb0e097db1902b65af381dbd2f188",
         "type": "github"
       },
       "original": {
@@ -633,11 +633,11 @@
         "nixpkgs-darwin-x64": "nixpkgs-darwin-x64"
       },
       "locked": {
-        "lastModified": 1797890021,
-        "narHash": "sha256-mpYCgSricM4sIPjjlb88CszuQAwZXpFoWERLAKnA3MI=",
+        "lastModified": 1798223198,
+        "narHash": "sha256-ivbJVyL22LtbPofPM7DuOa0G54Vq6iHL6gAtwnRBVfk=",
         "owner": "earendil-works",
         "repo": "pi",
-        "rev": "968e93846beaa5c881d32ed95dd8b7be072e323f",
+        "rev": "145f6b3a1f9239e82e587ad60a17290227ae1b55",
         "type": "github"
       },
       "original": {
