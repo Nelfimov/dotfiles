@@ -30,10 +30,10 @@
           }
         },
         {
-          "id": "Muse-Glimmer-1.5-30B-abliterated-UD-Q4_K_XL",
+          "id": "Muse-Glimmer-1.5-30B-Uncensored-MLX-4bit",
           "name": "Glimmer",
           "reasoning": true,
-          "input": ["text", "image"],
+          "input": ["text"],
           "cost": {
             "input": 0,
             "output": 0,

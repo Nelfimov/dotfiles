@@ -3,16 +3,19 @@
   "lastChangelogVersion": "1.11.0",
   "defaultProvider": "local",
   "defaultModel": "auto",
-  "defaultThinkingLevel": "medium",
-  "modelThinkingLevels": {
-    "omlx/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-abliterated": "low"
-  },
+  "tuiMode": "regular",
+  "defaultThinkingLevel": "low",
   "packages": [
     "npm:@narumitw/pi-usage",
-    "npm:pi-rex-adapter",
     "npm:oh-my-tutor",
-    "npm:@harms-haus/pi-cwd"
+    "npm:@harms-haus/pi-cwd",
+    "../../Documents/Dev/JS/nelfimov-pi-rex-adapter",
+    "npm:@maxmo74/pi-top"
   ],
+  "modelThinkingLevels": {
+    "omlx/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-abliterated": "low",
+    "omlx/Muse-Glimmer-1.5-30B-Uncensored-MLX-4bit": "low"
+  },
   "treeFilterMode": "default",
   "collapseChangelog": true,
   "markdown": {
@@ -28,12 +31,11 @@
     "showTerminalProgress": true
   },
   "showHardwareCursor": true,
-  "defaultTools": [
-    "+codemode"
-  ],
+  "defaultTools": ["+codemode"],
   "hideThinkingBlock": true,
   "extensionChangelogVersions": {
     "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.72.1"
   },
   "radiusIntroShown": true
 }
+

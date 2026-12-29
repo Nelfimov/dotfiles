@@ -1,5 +1,6 @@
 {
   "language": "en",
   "panesPerTab": 4,
-  "subagentNotifications": false
+  "subagentNotifications": false,
+  "floatAgents": true
 }

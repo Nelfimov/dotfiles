@@ -18,6 +18,7 @@
       "mtr" # DOM.ru diagnostics
       "bitwarden-cli"
       "curl" # with QUIC
+      "macmon"
     ];
     # Check the target Mac at activation, not the machine evaluating the flake.
     # Same runtime hostname guard as the hex-openai agent: oMLX only on the
