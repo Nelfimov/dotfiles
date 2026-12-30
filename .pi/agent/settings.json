@@ -1,6 +1,6 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "lastChangelogVersion": "1.11.0",
+  "lastChangelogVersion": "1.12.0",
   "defaultProvider": "local",
   "defaultModel": "auto",
   "tuiMode": "regular",
@@ -12,10 +12,6 @@
     "../../Documents/Dev/JS/nelfimov-pi-rex-adapter",
     "npm:@maxmo74/pi-top"
   ],
-  "modelThinkingLevels": {
-    "omlx/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-abliterated": "low",
-    "omlx/Muse-Glimmer-1.5-30B-Uncensored-MLX-4bit": "low"
-  },
   "treeFilterMode": "default",
   "collapseChangelog": true,
   "markdown": {
@@ -34,7 +30,8 @@
   "defaultTools": ["+codemode"],
   "hideThinkingBlock": true,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.72.1"
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.74.0",
+    "{\"source\":\"npm:@maxmo74/pi-top\",\"scope\":\"user\"}": "0.8.0"
   },
   "radiusIntroShown": true
 }
