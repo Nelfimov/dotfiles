@@ -4,4 +4,6 @@ keybinding:
   universal:
     quit: [q, й, <ctrl+c>]
 services:
-  'gitlab.rees46.ru': 'gitlab:gitlab.rees46.ru'
+  "gitlab.rees46.ru": "gitlab:gitlab.rees46.ru"
+gui:
+  separateStagedAndUnstagedFiles: false
