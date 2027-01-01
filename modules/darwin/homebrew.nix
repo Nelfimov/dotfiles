@@ -49,6 +49,7 @@
       "entropy"
       "hex"
       "openmtp"
+      "omniwm"
     ];
     onActivation = {
       cleanup = "zap";

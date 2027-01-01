@@ -71,6 +71,10 @@ luac.out
 
 .config/intelephense
 
+.config/omniwm/omniwm-config.d.luau
+.config/omniwm/shell/omniwm.d.luau
+.config/omniwm/shell/default/
+
 .idea
 .config/jgit
 .config/nix/nix.conf
