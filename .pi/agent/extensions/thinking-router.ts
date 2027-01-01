@@ -44,6 +44,39 @@ function lastReply(ctx: ExtensionContext) {
 }
 
 export default function (pi: ExtensionAPI) {
+  let auto = false;
+  let ownChange: { previousLevel: string; level: string } | undefined;
+  const status = (ctx: ExtensionContext) => ctx.ui.setStatus('thinking-auto', auto ? `auto → ${pi.getThinkingLevel()}` : undefined);
+  const restore = (ctx: ExtensionContext) => {
+    const entry = ctx.sessionManager.getBranch().findLast((item) => item.type === 'custom' && item.customType === 'thinking-auto');
+    auto = entry?.type === 'custom' && entry.data?.enabled === true;
+    ownChange = undefined;
+    status(ctx);
+  };
+  const setAuto = (enabled: boolean, ctx: ExtensionContext) => {
+    auto = enabled;
+    pi.appendEntry('thinking-auto', { enabled });
+    status(ctx);
+  };
+  pi.registerCommand('thinking-auto', {
+    description: 'Переключить автоматический выбор уровня размышления',
+    handler: async (_args, ctx) => {
+      setAuto(!auto, ctx);
+      ctx.ui.notify(`Автоматический выбор уровня: ${auto ? 'включён' : 'выключен'}`, 'info');
+    },
+  });
+  pi.on('session_start', (_event, ctx) => restore(ctx));
+  pi.on('session_tree', (_event, ctx) => restore(ctx));
+  pi.on('thinking_level_select', (event, ctx) => {
+    if (ownChange?.level === event.level && ownChange.previousLevel === event.previousLevel) {
+      ownChange = undefined;
+      status(ctx);
+    } else if (auto) {
+      setAuto(false, ctx);
+      ctx.ui.notify('Автоматический выбор уровня выключен: уровень изменён вручную или при смене модели', 'info');
+    }
+  });
+
   pi.registerEntryRenderer<{ text: string }>('thinking-report', (entry, _options, theme) => ({
     invalidate() {},
     render(width) {
@@ -56,7 +89,7 @@ export default function (pi: ExtensionAPI) {
   }));
 
   pi.on('before_agent_start', async (event, ctx: ExtensionContext) => {
-    if (event.messageType !== 'user') return;
+    if (!auto || event.messageType !== 'user') return;
     const model = ctx.model;
     if (!model?.reasoning) return;
     if (event.images?.length) return;
@@ -114,7 +147,10 @@ export default function (pi: ExtensionAPI) {
             ? `Уровень: ${current} · Jev ${answer.choice} ${Math.floor(probability * 100)}%${clamped}${usage}`
             : `Уровень: ${current} · Jev подтвердил${usage}`,
         );
+      if (!auto || pi.getThinkingLevel() !== current) return;
+      ownChange = { previousLevel: current, level };
       pi.setThinkingLevel(level);
+      status(ctx);
       report(pi, `Уровень: ${current} → ${level}${clamped} · Jev ${Math.floor(probability * 100)}%${usage}`);
     } catch {
       // Classification failure must not stop generation.
