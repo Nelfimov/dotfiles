@@ -28,6 +28,10 @@
       if host_name == "Nikitas-Mac-Studio.local"
         brew "jundot/omlx/omlx", args: ["with-custom-kernel"], trusted: true
       end
+      # omniwm requires macOS 27 or later.
+      if `/usr/bin/sw_vers -productVersion 2>/dev/null`.strip.split(".").first.to_i >= 27
+        cask "omniwm"
+      end
     '';
     casks = [
       "docker-desktop"
@@ -49,7 +53,6 @@
       "entropy"
       "hex"
       "openmtp"
-      "omniwm"
     ];
     onActivation = {
       cleanup = "zap";
