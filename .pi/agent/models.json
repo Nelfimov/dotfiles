@@ -50,6 +50,28 @@
             "high": "high",
             "xhigh": "xhigh"
           }
+        },
+        {
+          "id": "Muse-Glimmer-1.5-30B-abliterated-UD-Q4_K_XL",
+          "name": "Glimmer High Q",
+          "reasoning": true,
+          "input": ["text"],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 131072,
+          "maxTokens": 32768,
+          "thinkingLevelMap": {
+            "off": "off",
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh"
+          }
         }
       ]
     }
